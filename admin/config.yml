@@ -1,0 +1,135 @@
+backend:
+  name: github
+  repo: JUDOCLUBDESMINGUETTESWEB/site-jcm
+  branch: main
+locale: fr
+media_folder: images/uploads
+public_folder: /images/uploads
+collections:
+  - name: actus
+    label: Actualités
+    files:
+      - name: actus
+        label: Actualités du club
+        file: content/actus.json
+        fields:
+          - label: Actualités
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - {label: Titre, name: titre, widget: string}
+              - {label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false}
+              - {label: Texte, name: texte, widget: text}
+              - {label: Photo, name: image, widget: image, required: false}
+              - {label: Lien de l'article, name: lien, widget: string, required: false}
+  - name: evenements
+    label: Événements et calendrier
+    files:
+      - name: evenements
+        label: Événements
+        file: content/evenements.json
+        fields:
+          - label: Événements
+            name: items
+            widget: list
+            summary: "{{fields.date}} – {{fields.titre}}"
+            fields:
+              - {label: Titre, name: titre, widget: string}
+              - {label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD"}
+              - {label: Lieu, name: lieu, widget: string, required: false}
+              - {label: Catégories, name: categorie, widget: select, multiple: true, required: false, options: [Baby, Poussins, Benjamins, Minimes, Cadets, Juniors, Seniors, Vétérans]}
+              - {label: Niveau, name: niveau, widget: select, required: false, options: [Départemental, Régional, National]}
+              - {label: Type, name: type, widget: select, required: false, options: [Compétition, Stage, Autre]}
+              - {label: Vérification, name: verif, widget: select, required: false, options: [Publication officielle, À confirmer]}
+              - {label: Description, name: description, widget: text, required: false}
+  - name: stages
+    label: Stages
+    files:
+      - name: stages
+        label: Stages
+        file: content/stages.json
+        fields:
+          - label: Stages
+            name: items
+            widget: list
+            summary: "{{fields.date}} – {{fields.titre}}"
+            fields:
+              - {label: Titre, name: titre, widget: string}
+              - {label: Date de début, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD"}
+              - {label: Date de fin, name: date_fin, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false}
+              - {label: Lieu, name: lieu, widget: string, required: false}
+              - {label: Public concerné, name: public, widget: string, required: false}
+              - {label: Description, name: description, widget: text, required: false}
+  - name: partenaires
+    label: Partenaires
+    files:
+      - name: partenaires
+        label: Partenaires
+        file: content/partenaires.json
+        fields:
+          - label: Partenaires
+            name: items
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - {label: Nom, name: nom, widget: string}
+              - {label: Type, name: type, widget: select, default: entreprise, options: [{label: Partenaire privé, value: entreprise}, {label: Partenaire institutionnel, value: institution}]}
+              - {label: Site internet, name: url, widget: string, required: false}
+              - {label: Logo, name: logo, widget: image, required: false}
+  - name: reglages
+    label: Textes et réglages du site
+    files:
+      - name: site
+        label: Textes, cours, tarifs, liens
+        file: content/site.json
+        fields:
+          - {label: Titre d'accueil, name: slogan, widget: string}
+          - {label: Valeurs, name: valeurs, widget: string}
+          - {label: Texte d'accueil, name: accroche, widget: text}
+          - {label: Photo de fond de l'accueil, name: hero_image, widget: image, required: false}
+          - label: Chiffres clés
+            name: stats
+            widget: list
+            fields:
+              - {label: Nombre, name: valeur, widget: number, value_type: int}
+              - {label: Après le nombre (ex. +), name: suffixe, widget: string, required: false}
+              - {label: Légende, name: libelle, widget: string}
+          - {label: Titre de la présentation, name: club_titre, widget: string}
+          - {label: Texte de présentation, name: club_texte, widget: text}
+          - label: Cours par âge
+            name: cours
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - {label: Nom, name: nom, widget: string}
+              - {label: Âges, name: ages, widget: string}
+              - {label: Description, name: description, widget: text}
+          - {label: Titre des horaires, name: horaires_titre, widget: string}
+          - {label: Texte des horaires, name: horaires_texte, widget: text}
+          - label: Horaires
+            name: horaires
+            widget: list
+            required: false
+            fields:
+              - {label: Jour, name: jour, widget: string}
+              - {label: Créneau, name: creneau, widget: string}
+              - {label: Groupe, name: groupe, widget: string}
+          - {label: Lien du planning (PDF), name: planning_url, widget: string}
+          - {label: Titre des tarifs, name: tarifs_titre, widget: string}
+          - {label: Texte des tarifs et de l'inscription, name: tarifs_texte, widget: text}
+          - label: Tarifs
+            name: tarifs
+            widget: list
+            required: false
+            fields:
+              - {label: Catégorie, name: categorie, widget: string}
+              - {label: Prix, name: prix, widget: string}
+          - {label: Lien des séances d'essai, name: essai_url, widget: string}
+          - {label: Lien du dossier d'inscription, name: inscription_url, widget: string}
+          - {label: Lien du transfert de licence, name: licence_url, widget: string}
+          - {label: Lieu d'entraînement, name: lieu, widget: string}
+          - {label: Adresse, name: adresse, widget: string}
+          - {label: E-mail du club, name: email, widget: string}
+          - {label: Lien Instagram, name: instagram, widget: string}
+          - {label: Lien LinkedIn, name: linkedin, widget: string}
