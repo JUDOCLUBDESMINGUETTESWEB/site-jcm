@@ -3,6 +3,7 @@ const load=u=>fetch(u).then(r=>r.ok?r.json():{}).catch(()=>({}));
 const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;k.flat().forEach(x=>x!=null&&e.append(x));return e};
 const fr=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 const vide=(b,m)=>b.append(el('p','vide',m));
+const lire=u=>{const a=el('a',0,"Lire l'article →");a.href=u;a.rel='noopener';a.target='_blank';return a};
 const carte=(...k)=>el('article','carte rev',...k);
 const image=(i)=>{if(!i.image)return null;const m=el('img');m.src=i.image;m.alt=i.alt||i.titre||'';m.loading='lazy';return m};
 const PAGES=[['/','Accueil'],['/inscription.html','Inscription'],['/actus.html','Actus / Événements'],['/stages.html','Stages'],['/calendrier.html','Calendrier'],['/partenaires.html','Partenaires'],['/contact.html','Contact']];
@@ -10,7 +11,7 @@ const norm=p=>p.replace(/index\.html$/,'').replace(/\.html$/,'').replace(/(.)\/$
 const nav=PAGES.map(([h,t])=>`<li><a href="${h}"${norm(h)===norm(location.pathname)?' aria-current="page"':''}>${t}</a></li>`).join('');
 $('#top').innerHTML=`<div class="wrap"><a class="logo" href="/"><span class="rond">JCM</span><span>Judo Club <b>des Minguettes</b></span></a><nav id="menu" aria-label="Navigation principale"><ul>${nav}</ul></nav><button class="btn" data-ouvre>Je m'inscris</button><button id="burger" aria-expanded="false" aria-controls="menu">Menu</button></div>`;
 $('#bas').innerHTML=`<div class="wrap"><div class="pied"><div><h3>Judo Club des Minguettes</h3><p>Le judo pour tous, à Vénissieux. Affilié FFJDA.</p></div><div><h3>Programme</h3><ul>${nav}</ul></div><div><h3>Contact</h3><p><span data-t="lieu"></span><br><span data-t="adresse"></span><br><a data-mail="email" href="#" data-t="email"></a><br><a data-link="instagram" href="#">Instagram</a> · <a data-link="linkedin" href="#">LinkedIn</a></p></div></div><p>© 2026 Judo Club des Minguettes. Tous droits réservés.</p></div>`;
-document.body.insertAdjacentHTML('beforeend',`<dialog id="parcours"><h2>Rejoindre le JCM</h2><p>Que souhaitez-vous faire ?</p><a class="choix" data-link="essai_url" href="#"><b>2 cours d'essai gratuits</b>Découvrir le judo avant de s'inscrire →</a><a class="choix" data-link="inscription_url" href="#"><b>Inscription / Réinscription</b>Accéder aux inscriptions de la saison →</a><button class="btn sombre" data-ferme>Fermer</button></dialog>`);
+document.body.insertAdjacentHTML('beforeend',`<dialog id="parcours"><h2>Rejoindre le JCM</h2><p>Que souhaitez-vous faire ?</p><a class="choix" data-link="essai_url" href="#"><b>3 séances d'essai gratuites</b>Découvrir le judo avant de s'inscrire →</a><a class="choix" data-link="inscription_url" href="#"><b>Inscription / Réinscription</b>Accéder aux inscriptions de la saison →</a><button class="btn sombre" data-ferme>Fermer</button></dialog>`);
 const D=$('#parcours');$$('[data-ouvre]').forEach(b=>b.onclick=()=>D.showModal());$('[data-ferme]').onclick=()=>D.close();
 $('#burger').onclick=e=>e.target.setAttribute('aria-expanded',$('#menu').classList.toggle('ouvert'));
 const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -28,7 +29,7 @@ const S=$('#stats');if(S)(s.stats||[{valeur:20,suffixe:'+',libelle:"ans d'existe
 const C=$('#liste-cours');if(C)(s.cours||[]).forEach(c=>C.append(carte(el('span','ico','🥋'),el('h3',0,c.nom),el('p','age',c.ages),el('p',0,c.description))));
 const H=$('#liste-horaires');if(H&&(s.horaires||[]).length)H.append(TABLE(['Jour','Horaire','Groupe'],s.horaires.map(h=>[h.jour,h.creneau,h.groupe])));
 const T=$('#liste-tarifs');if(T&&(s.tarifs||[]).length)T.append(TABLE(['Catégorie','Tarif'],s.tarifs.map(x=>[x.categorie,x.prix])));
-const A=$('#liste-actus');if(A){const max=+A.dataset.max||99,l=(a.items||[]).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,max);l.length?l.forEach(i=>A.append(carte(image(i),el('p','date',fr(i.date)),el('h3',0,i.titre),el('p',0,i.texte)))):vide(A,'Les prochaines actualités du club arrivent bientôt.')}
+const A=$('#liste-actus');if(A){const max=+A.dataset.max||99,l=(a.items||[]).sort((x,y)=>(y.date||'').localeCompare(x.date||'')).slice(0,max);l.length?l.forEach(i=>A.append(carte(image(i),i.date?el('p','date',fr(i.date)):null,el('h3',0,i.titre),el('p',0,i.texte),i.lien?lire(i.lien):null))):vide(A,'Les prochaines actualités du club arrivent bientôt.')}
 const auj=new Date().toISOString().slice(0,10),ev=(v.items||[]).filter(i=>i.date>=auj).sort((x,y)=>x.date.localeCompare(y.date));
 const V=$('#liste-events');if(V){ev.length?(ev.slice(0,12).forEach(i=>V.append(carte(el('p','date',fr(i.date)),el('h3',0,i.titre),el('p',0,[i.lieu,i.description].filter(Boolean).join(' – '))))),piste(V)):vide(V,'Aucun événement à venir pour le moment.')}
 const ST=$('#liste-stages');const sl=(st.items||[]).filter(i=>i.date_fin?i.date_fin>=auj:i.date>=auj).sort((x,y)=>x.date.localeCompare(y.date));
