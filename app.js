@@ -1,21 +1,44 @@
-const $=s=>document.querySelector(s);
-const load=u=>fetch(u).then(r=>r.json()).catch(()=>({}));
-const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;k.flat().forEach(x=>e.append(x));return e};
-const fr=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-const vide=(box,msg)=>box.append(el('p','vide',msg));
-document.getElementById('burger').onclick=e=>{const o=$('#menu').classList.toggle('ouvert');e.target.setAttribute('aria-expanded',o)};
-$('#menu').onclick=()=>$('#menu').classList.remove('ouvert');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const load=u=>fetch(u).then(r=>r.ok?r.json():{}).catch(()=>({}));
+const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;k.flat().forEach(x=>x!=null&&e.append(x));return e};
+const fr=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const vide=(b,m)=>b.append(el('p','vide',m));
+const carte=(...k)=>el('article','carte rev',...k);
+const image=(i)=>{if(!i.image)return null;const m=el('img');m.src=i.image;m.alt=i.alt||i.titre||'';m.loading='lazy';return m};
+const PAGES=[['/','Accueil'],['/inscription.html','Inscription'],['/actus.html','Actus / Événements'],['/stages.html','Stages'],['/calendrier.html','Calendrier'],['/partenaires.html','Partenaires'],['/contact.html','Contact']];
+const norm=p=>p.replace(/index\.html$/,'').replace(/\.html$/,'').replace(/(.)\/$/,'$1')||'/';
+const nav=PAGES.map(([h,t])=>`<li><a href="${h}"${norm(h)===norm(location.pathname)?' aria-current="page"':''}>${t}</a></li>`).join('');
+$('#top').innerHTML=`<div class="wrap"><a class="logo" href="/">Judo Club <b>des Minguettes</b></a><nav id="menu" aria-label="Navigation principale"><ul>${nav}</ul></nav><button class="btn plein" data-ouvre>Je m'inscris</button><button id="burger" aria-expanded="false" aria-controls="menu">Menu</button></div>`;
+$('#bas').innerHTML=`<div class="wrap"><div class="pied"><div><h3>Judo Club des Minguettes</h3><p>Le judo pour tous, à Vénissieux. Affilié FFJDA.</p></div><div><h3>Programme</h3><ul>${nav}</ul></div><div><h3>Contact</h3><p><span data-t="lieu"></span><br><span data-t="adresse"></span><br><a data-mail="email" href="#" data-t="email"></a><br><a data-link="instagram" href="#">Instagram</a> · <a data-link="linkedin" href="#">LinkedIn</a></p></div></div><p>© 2026 Judo Club des Minguettes. Tous droits réservés.</p></div>`;
+document.body.insertAdjacentHTML('beforeend',`<dialog id="parcours"><h2>Rejoindre le JCM</h2><p>Que souhaitez-vous faire ?</p><a class="choix" data-link="essai_url" href="#"><b>2 cours d'essai gratuits</b>Découvrir le judo avant de s'inscrire →</a><a class="choix" data-link="inscription_url" href="#"><b>Inscription / Réinscription</b>Accéder aux inscriptions de la saison →</a><button class="btn sombre" data-ferme>Fermer</button></dialog>`);
+const D=$('#parcours');$$('[data-ouvre]').forEach(b=>b.onclick=()=>D.showModal());$('[data-ferme]').onclick=()=>D.close();
+$('#burger').onclick=e=>e.target.setAttribute('aria-expanded',$('#menu').classList.toggle('ouvert'));
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const count=t=>{const v=+t.dataset.v,s=t.dataset.s||'';if(reduit){t.textContent=v+s;return}const d=1300,t0=performance.now();const f=n=>{const p=Math.min((n-t0)/d,1);t.textContent=Math.round(v*p)+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.dataset.v?count(e.target):e.target.classList.add('vu')}),{threshold:.15});
+const piste=(box)=>{const w=el('div','fleches no-print'),p=el('button');p.textContent='‹';p.setAttribute('aria-label','Précédent');const n=el('button');n.textContent='›';n.setAttribute('aria-label','Suivant');p.onclick=()=>box.scrollBy({left:-320,behavior:'smooth'});n.onclick=()=>box.scrollBy({left:320,behavior:'smooth'});w.append(p,n);box.before(w)};
+const TABLE=(cols,rows)=>{const t=el('table',0,el('tr',0,...cols.map(c=>el('th',0,c))));rows.forEach(r=>t.append(el('tr',0,...r.map(x=>el('td',0,x)))));return t};
 (async()=>{
-const [s,a,v,p]=await Promise.all([load('/content/site.json'),load('/content/actus.json'),load('/content/evenements.json'),load('/content/partenaires.json')]);
-document.querySelectorAll('[data-t]').forEach(e=>{if(s[e.dataset.t])e.textContent=s[e.dataset.t]});
-document.querySelectorAll('[data-link]').forEach(e=>{if(s[e.dataset.link])e.href=s[e.dataset.link]});
-document.querySelectorAll('[data-mail]').forEach(e=>{if(s.email)e.href='mailto:'+s.email});
-const cours=$('#liste-cours');(s.cours||[]).forEach(c=>cours.append(el('div','carte',el('h3',0,c.nom),el('p','age',c.ages),el('p',0,c.description))));
-if((s.horaires||[]).length){const t=el('table',0,el('tr',0,...['Jour','Horaire','Groupe'].map(x=>el('th',0,x))));s.horaires.forEach(h=>t.append(el('tr',0,el('td',0,h.jour),el('td',0,h.creneau),el('td',0,h.groupe))));$('#liste-horaires').append(t)}
-if((s.tarifs||[]).length){const t=el('table',0,el('tr',0,el('th',0,'Catégorie'),el('th',0,'Tarif')));s.tarifs.forEach(x=>t.append(el('tr',0,el('td',0,x.categorie),el('td',0,x.prix))));$('#liste-tarifs').append(t)}
-const actus=(a.items||[]).sort((x,y)=>new Date(y.date)-new Date(x.date)).slice(0,6),A=$('#liste-actus');
-actus.length?actus.forEach(i=>A.append(el('article','carte',el('p','date',fr(i.date)),el('h3',0,i.titre),el('p',0,i.texte)))):vide(A,'Les prochaines actualités du club arrivent bientôt.');
-const auj=new Date().setHours(0,0,0,0),ev=(v.items||[]).filter(i=>new Date(i.date)>=auj).sort((x,y)=>new Date(x.date)-new Date(y.date)),V=$('#liste-events');
-ev.length?ev.forEach(i=>V.append(el('article','carte',el('p','date',fr(i.date)),el('h3',0,i.titre),el('p',0,[i.lieu,i.description].filter(Boolean).join(' – '))))):vide(V,'Aucun événement à venir pour le moment.');
-const P=$('#liste-partenaires');(p.items||[]).length?p.items.forEach(i=>{const n=el('div','carte',el('h3',0,i.nom));if(i.url){const l=el('a',0,'Voir le site');l.href=i.url;l.rel='noopener';n.append(l)}P.append(n)}):vide(P,'Vous souhaitez soutenir le club ? Contactez-nous.');
+const [s,a,v,st,p]=await Promise.all(['site','actus','evenements','stages','partenaires'].map(n=>load(`/content/${n}.json`)));
+$$('[data-t]').forEach(e=>{if(s[e.dataset.t])e.textContent=s[e.dataset.t]});
+$$('[data-link]').forEach(e=>{if(s[e.dataset.link])e.href=s[e.dataset.link]});
+$$('[data-mail]').forEach(e=>{if(s.email)e.href='mailto:'+s.email});
+if(s.hero_image)$('.hero')?.style.setProperty('--hero',`url("${s.hero_image}")`);
+const S=$('#stats');if(S)(s.stats||[{valeur:20,suffixe:'+',libelle:"ans d'existence"},{valeur:4,libelle:"groupes d'âge"},{valeur:2,libelle:"cours d'essai gratuits"}]).forEach(x=>{const b=el('b');b.dataset.v=x.valeur;b.dataset.s=x.suffixe||'';b.textContent='0';S.append(el('div','stat',b,el('span',0,x.libelle)))});
+const C=$('#liste-cours');if(C)(s.cours||[]).forEach(c=>C.append(carte(el('h3',0,c.nom),el('p','age',c.ages),el('p',0,c.description))));
+const H=$('#liste-horaires');if(H&&(s.horaires||[]).length)H.append(TABLE(['Jour','Horaire','Groupe'],s.horaires.map(h=>[h.jour,h.creneau,h.groupe])));
+const T=$('#liste-tarifs');if(T&&(s.tarifs||[]).length)T.append(TABLE(['Catégorie','Tarif'],s.tarifs.map(x=>[x.categorie,x.prix])));
+const A=$('#liste-actus');if(A){const max=+A.dataset.max||99,l=(a.items||[]).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,max);l.length?l.forEach(i=>A.append(carte(image(i),el('p','date',fr(i.date)),el('h3',0,i.titre),el('p',0,i.texte)))):vide(A,'Les prochaines actualités du club arrivent bientôt.')}
+const auj=new Date().toISOString().slice(0,10),ev=(v.items||[]).filter(i=>i.date>=auj).sort((x,y)=>x.date.localeCompare(y.date));
+const V=$('#liste-events');if(V){ev.length?(ev.slice(0,12).forEach(i=>V.append(carte(el('p','date',fr(i.date)),el('h3',0,i.titre),el('p',0,[i.lieu,i.description].filter(Boolean).join(' – '))))),piste(V)):vide(V,'Aucun événement à venir pour le moment.')}
+const ST=$('#liste-stages');const sl=(st.items||[]).filter(i=>i.date_fin?i.date_fin>=auj:i.date>=auj).sort((x,y)=>x.date.localeCompare(y.date));
+if(ST)sl.length?sl.forEach(i=>ST.append(carte(el('p','date',fr(i.date)+(i.date_fin?' au '+fr(i.date_fin):'')),el('h3',0,i.titre),el('p',0,[i.public,i.lieu].filter(Boolean).join(' – ')),el('p',0,i.description)))):vide(ST,'Les prochains stages seront annoncés bientôt.');
+const SS=$('#choix-stage');if(SS)sl.forEach(i=>{const o=el('option',0,i.titre);o.value=i.titre;SS.append(o)});
+const P=$$('[data-partenaires]');P.forEach(b=>{const l=(p.items||[]).filter(i=>(i.type||'entreprise')===b.dataset.partenaires);l.length?l.forEach(i=>{const c=carte(image({image:i.logo,alt:i.nom}),el('h3',0,i.nom));if(i.url){const k=el('a',0,'Voir le site');k.href=i.url;k.rel='noopener';c.append(k)}b.append(c)}):vide(b,'À venir.')});
+const K=$('#liste-calendrier');if(K){const F={c:$('#f-cat'),n:$('#f-niv'),t:$('#f-type'),q:$('#f-q')};let cur=[];
+const rend=()=>{K.replaceChildren();cur=ev.filter(i=>(!F.c.value||!i.categorie||i.categorie.includes(F.c.value))&&(!F.n.value||i.niveau===F.n.value)&&(!F.t.value||i.type===F.t.value)&&(!F.q.value||(i.titre+i.lieu).toLowerCase().includes(F.q.value.toLowerCase())));
+cur.length?cur.forEach(i=>K.append(carte(el('p','date',fr(i.date)),i.niveau?el('span','badge',i.niveau):null,i.type?el('span','badge',i.type):null,i.verif==='À confirmer'?el('span','badge conf','À confirmer'):null,el('h3',0,i.titre),el('p',0,[i.categorie,i.lieu,i.description].filter(Boolean).join(' – '))))):vide(K,'Aucun rendez-vous pour ces filtres.');$$('.rev',K).forEach(x=>io.observe(x))};
+Object.values(F).forEach(f=>f.oninput=rend);$('#f-reset').onclick=()=>{Object.values(F).forEach(f=>f.value='');rend()};$('#f-print').onclick=()=>print();
+$('#f-ics').onclick=()=>{const e=x=>(x||'').replace(/[,;\n]/g,' ');const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//JCM//FR'];cur.forEach((i,n)=>L.push('BEGIN:VEVENT','UID:'+i.date+'-'+n+'@jcminguettes','DTSTAMP:'+auj.replace(/-/g,'')+'T000000Z','DTSTART;VALUE=DATE:'+i.date.replace(/-/g,''),'SUMMARY:'+e(i.titre),'LOCATION:'+e(i.lieu),'END:VEVENT'));L.push('END:VCALENDAR');const l=el('a');l.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));l.download='calendrier-jcm.ics';l.click()};rend()}
+$$('.rev').forEach(x=>io.observe(x));$$('[data-v]').forEach(x=>io.observe(x));
 })();

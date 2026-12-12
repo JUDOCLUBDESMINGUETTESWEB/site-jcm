@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendrier – Judo Club des Minguettes</title><meta name="description" content="Calendrier des compétitions et rendez-vous judo de la saison : départemental, régional, national.">
+<meta property="og:title" content="Calendrier – Judo Club des Minguettes"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head><body><a class="skip" href="#contenu">Aller au contenu</a><header id="top"></header><main id="contenu">
+<div class="hero petit"><div class="wrap"><div><p class="surtitre">Accueil / Calendrier</p><h1>Toute votre saison, en un coup d'œil</h1><p>Compétitions et rendez-vous, du département au niveau national.</p></div></div></div><div class="ceintures" aria-hidden="true"></div>
+<section><div class="wrap"><div class="filtres">
+<select id="f-cat" aria-label="Catégorie"><option value="">Toutes les catégories</option><option>Baby</option><option>Poussins</option><option>Benjamins</option><option>Minimes</option><option>Cadets</option><option>Juniors</option><option>Seniors</option><option>Vétérans</option></select>
+<select id="f-niv" aria-label="Niveau"><option value="">Tous les niveaux</option><option>Départemental</option><option>Régional</option><option>National</option></select>
+<select id="f-type" aria-label="Type"><option value="">Tous les rendez-vous</option><option>Compétition</option><option>Stage</option><option>Autre</option></select>
+<input id="f-q" type="search" placeholder="Rechercher" aria-label="Rechercher"></div>
+<div class="btns no-print" style="margin:0 0 24px"><button class="btn sombre" id="f-reset">Réinitialiser</button><button class="btn sombre" id="f-ics">Exporter vers mon agenda</button><button class="btn sombre" id="f-print">Imprimer</button></div>
+<div class="grille" id="liste-calendrier"></div></div></section>
+</main><footer id="bas"></footer><script src="/app.js"></script></body></html>
