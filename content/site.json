@@ -1,0 +1,28 @@
+{
+  "slogan": "Le judo pour tous, dès le plus jeune âge",
+  "valeurs": "Respect – Discipline – Confiance en soi",
+  "accroche": "Club de judo mixte depuis plus de 20 ans à Vénissieux. Des cours encadrés par des professeurs diplômés, de 3 ans et demi à l'âge adulte.",
+  "club_titre": "Un club, tous les âges",
+  "club_texte": "Le Judo Club des Minguettes accueille enfants, adolescents et adultes dans des groupes adaptés à leur âge et à leur niveau. Les professeurs diplômés veillent à la sécurité, à la pédagogie et à la progression de chacun. Le judo transmet le respect, la maîtrise de soi, la confiance en soi et l'entraide, sur le tatami comme en dehors. Le club est affilié à la FFJDA.",
+  "cours": [
+    {"nom": "Éveil / Baby judo", "ages": "3 à 5 ans", "description": "Motricité, équilibre, coordination et premières valeurs du judo : respect, écoute et entraide."},
+    {"nom": "Mini-poussins / Poussins", "ages": "5 à 7 ans", "description": "Chutes, déplacements, premières projections et immobilisations, à travers des exercices ludiques."},
+    {"nom": "Benjamins / Minimes", "ages": "8 à 11 ans", "description": "Perfectionnement technique, sens tactique et découverte de la compétition dans un cadre bienveillant."},
+    {"nom": "Cadets / Juniors / Seniors / Vétérans", "ages": "12 ans et plus", "description": "Technique, préparation physique et enchaînements debout/sol : loisir, passage de grades ou compétition."}
+  ],
+  "horaires_titre": "Cours et horaires",
+  "horaires_texte": "Saison 2026-2027. Téléchargez le planning complet des cours.",
+  "horaires": [],
+  "planning_url": "https://drive.google.com/file/d/1RpE8lMoiE15Ethu83KXLlRfx3lN0Yo51/view?usp=sharing",
+  "tarifs_titre": "Tarifs et inscription",
+  "tarifs_texte": "Deux cours d'essai pour tester avant de s'inscrire. Les tarifs sont communiqués par le club : écrivez-nous ou venez au gymnase.",
+  "tarifs": [],
+  "essai_url": "https://drive.google.com/file/d/1dENaXs8r2NkhgQSKRs7qFNl7g9Z1u3cI/view?usp=sharing",
+  "inscription_url": "https://www.jcminguettes.com/judo-adhésion",
+  "licence_url": "https://docs.google.com/document/d/1FskMJL7B_oob4eY6iS-HCX2CGA86ruqz/edit?usp=sharing&ouid=115041776705070202694&rtpof=true&sd=true",
+  "lieu": "Gymnase Colette Besson",
+  "adresse": "2 Rue Colette, 69200 Vénissieux",
+  "email": "jcminguettes@gmail.com",
+  "instagram": "https://www.instagram.com/jcminguettes/",
+  "linkedin": "https://www.linkedin.com/company/judo-club-des-minguettes/"
+}
