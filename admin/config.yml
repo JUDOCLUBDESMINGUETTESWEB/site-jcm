@@ -133,3 +133,33 @@ collections:
           - {label: E-mail du club, name: email, widget: string}
           - {label: Lien Instagram, name: instagram, widget: string}
           - {label: Lien LinkedIn, name: linkedin, widget: string}
+  - name: pages
+    label: Pages du site
+    files:
+      - name: pages
+        label: Pages libres (créer, modifier, supprimer)
+        file: content/pages.json
+        fields:
+          - label: Pages
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - {label: Titre de la page, name: titre, widget: string}
+              - {label: "Adresse de la page (minuscules, chiffres et tirets, sans accent ni espace : ex. benevolat)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', "Uniquement des minuscules, des chiffres et des tirets"]}
+              - {label: Photo en haut de la page, name: image, widget: image, required: false}
+              - {label: Texte de la page, name: texte, widget: markdown}
+  - name: menu
+    label: Menu du site
+    files:
+      - name: menu
+        label: Liens du menu (ajouter, retirer, ordonner)
+        file: content/menu.json
+        fields:
+          - label: Liens du menu
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - {label: Nom affiché dans le menu, name: titre, widget: string}
+              - {label: "Adresse du lien", name: lien, widget: string, hint: "Pages existantes : / (accueil), /inscription.html, /actus.html, /stages.html, /calendrier.html, /partenaires.html, /contact.html. Pages que vous créez : /p/ suivi de l'adresse de la page, par exemple /p/benevolat"}
