@@ -1,0 +1,9 @@
+{"items":[
+{"titre":"Accueil","lien":"/"},
+{"titre":"Inscription","lien":"/inscription.html"},
+{"titre":"Actus / Événements","lien":"/actus.html"},
+{"titre":"Stages","lien":"/stages.html"},
+{"titre":"Calendrier","lien":"/calendrier.html"},
+{"titre":"Partenaires","lien":"/partenaires.html"},
+{"titre":"Contact","lien":"/contact.html"}
+]}
