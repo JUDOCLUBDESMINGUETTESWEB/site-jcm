@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/p/*"
+  to = "/page.html"
+  status = 200

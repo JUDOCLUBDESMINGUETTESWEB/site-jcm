@@ -57,3 +57,4 @@ footer{background:var(--encre);color:#fff;padding:48px 0 26px;font-size:.95rem;m
 .hero .wrap{grid-template-columns:1fr;padding:34px 24px 64px}.carte-map{min-height:300px}header .btn{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rev{opacity:1;transform:none;transition:none}.defile{animation:none}}
 @media print{header,footer,.filtres,.hero,.no-print{display:none}}
+.texte{max-width:46em}.texte img{display:block;max-width:100%;height:auto;border-radius:24px;margin:14px 0}.texte h3,.texte h4{margin-top:1.4em}.texte ul,.texte ol{padding-left:1.3em}
