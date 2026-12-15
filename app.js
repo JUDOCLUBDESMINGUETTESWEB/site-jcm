@@ -32,7 +32,8 @@ const [s,a,v,st,p,m,pgs]=await Promise.all(['site','actus','evenements','stages'
 SITE=s;remplir();if((m.items||[]).length)chrome(m.items.map(i=>[i.lien,i.titre]));
 if(s.hero_image)$('.hero')?.style.setProperty('--hero',`url("${s.hero_image}")`);
 const S=$('#stats');if(S)(s.stats||[{valeur:20,suffixe:'+',libelle:"ans d'existence"},{valeur:4,libelle:"groupes d'âge"},{valeur:2,libelle:"cours d'essai gratuits"}]).forEach(x=>{const b=el('b');b.dataset.v=x.valeur;b.dataset.s=x.suffixe||'';b.textContent='0';S.append(el('div','stat',b,el('span',0,x.libelle)))});
-const C=$('#liste-cours');if(C)(s.cours||[]).forEach(c=>C.append(carte(el('span','ico','🥋'),el('h3',0,c.nom),el('p','age',c.ages),el('p',0,c.description))));
+const C=$('#liste-cours');if(C)(s.cours||[]).forEach(c=>C.append(carte(c.image?image({image:c.image,alt:c.nom}):el('span','ico','🥋'),el('h3',0,c.nom),el('p','age',c.ages),el('p',0,c.description))));
+const G=$('#liste-galerie');if(G&&(s.galerie||[]).length){$('#galerie').hidden=false;s.galerie.forEach(x=>{const f=el('figure','rev');f.append(image({image:x.image,alt:x.legende||'Photo du club'}));if(x.legende)f.append(el('figcaption',0,x.legende));G.append(f)})}
 const H=$('#liste-horaires');if(H&&(s.horaires||[]).length)H.append(TABLE(['Jour','Horaire','Groupe'],s.horaires.map(h=>[h.jour,h.creneau,h.groupe])));
 const T=$('#liste-tarifs');if(T&&(s.tarifs||[]).length)T.append(TABLE(['Catégorie','Tarif'],s.tarifs.map(x=>[x.categorie,x.prix])));
 const A=$('#liste-actus');if(A){const max=+A.dataset.max||99,l=(a.items||[]).sort((x,y)=>(y.date||'').localeCompare(x.date||'')).slice(0,max);l.length?l.forEach(i=>A.append(carte(image(i),i.date?el('p','date',fr(i.date)):null,el('h3',0,i.titre),el('p',0,i.texte),i.lien?lire(i.lien):null))):vide(A,'Les prochaines actualités du club arrivent bientôt.')}

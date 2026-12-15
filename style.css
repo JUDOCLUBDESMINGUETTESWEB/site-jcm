@@ -58,3 +58,4 @@ footer{background:var(--encre);color:#fff;padding:48px 0 26px;font-size:.95rem;m
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rev{opacity:1;transform:none;transition:none}.defile{animation:none}}
 @media print{header,footer,.filtres,.hero,.no-print{display:none}}
 .texte{max-width:46em}.texte img{display:block;max-width:100%;height:auto;border-radius:24px;margin:14px 0}.texte h3,.texte h4{margin-top:1.4em}.texte ul,.texte ol{padding-left:1.3em}
+[hidden]{display:none!important}.galerie{columns:3 260px;column-gap:16px}.galerie figure{margin:0 0 16px;break-inside:avoid;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--ligne)}.galerie img{display:block;width:100%;height:auto}.galerie figcaption{padding:10px 14px;color:var(--gris);font-size:.92rem}
