@@ -18,7 +18,7 @@
     }
   ],
   "club_titre": "Un club, tous les âges",
-  "club_texte": "Un encadrement qualifié : les cours sont assurés par des professeurs diplômés, attentifs à la sécurité, à la pédagogie et à la progression de chaque pratiquant. Des groupes adaptés à chaque âge, dès 3 ans et demi, et des valeurs éducatives fortes : respect, maîtrise de soi, confiance en soi et entraide, sur et en dehors du tatami.",
+  "club_texte": "Un encadrement qualifié : les cours sont assurés par des professeurs diplômés, attentifs à la sécurité, à la pédagogie et à la progression de chaque pratiquant. \nDes groupes adaptés à chaque âge, dès 3 ans et demi, et des valeurs éducatives fortes : respect, maîtrise de soi, confiance en soi et entraide, sur et en dehors du tatami.",
   "cours": [
     {
       "nom": "Éveil / Baby judo",
@@ -52,11 +52,95 @@
   ],
   "horaires_titre": "Cours et horaires",
   "horaires_texte": "Saison 2026-2027. Téléchargez notre programme d'entraînement complet.",
-  "horaires": [],
+  "horaires": [
+    {
+      "jour": "LUNDI",
+      "creneau": "18H00-20H00",
+      "groupe": "ELITE JUDO"
+    },
+    {
+      "jour": "MARDI",
+      "creneau": "18H00-19H00",
+      "groupe": "MINI POUSSINS"
+    },
+    {
+      "jour": "MARDI",
+      "creneau": "19H00-20H30",
+      "groupe": "POUSSINS / BENJAMINS"
+    },
+    {
+      "jour": "MARDI",
+      "creneau": "20H30-21H30",
+      "groupe": "PREPARATION KATAS"
+    },
+    {
+      "jour": "MARDI",
+      "creneau": "18H00-19H30",
+      "groupe": "SECTION ELITE - PPG"
+    },
+    {
+      "jour": "MARDI",
+      "creneau": "19H30-21H00",
+      "groupe": "SECTION ELITE - PPM"
+    },
+    {
+      "jour": "MERCREDI",
+      "creneau": "18H00-20H30",
+      "groupe": "ELITE JUDO"
+    },
+    {
+      "jour": "JEUDI",
+      "creneau": "18H00-19H00",
+      "groupe": "MINI POUSSINS"
+    },
+    {
+      "jour": "JEUDI",
+      "creneau": "19H00-20H30",
+      "groupe": "POUSSINS/BENJAMINS"
+    },
+    {
+      "jour": "JEUDI",
+      "creneau": "20H30-21H30",
+      "groupe": "PREPARATION KATAS"
+    },
+    {
+      "jour": "JEUDI",
+      "creneau": "18H00-20H00",
+      "groupe": "SECTION ELITE - PPG"
+    },
+    {
+      "jour": "VENDREDI",
+      "creneau": "18H00-20H30",
+      "groupe": "ELITE JUDO"
+    },
+    {
+      "jour": "SAMEDI",
+      "creneau": "10H00-11H00",
+      "groupe": "EVEIL JUDO/BABY JUDO"
+    },
+    {
+      "jour": "SAMEDI",
+      "creneau": "11H00-12H00",
+      "groupe": "TAÏSO / RENFORCEMENT PHYSIQUE"
+    }
+  ],
   "planning_url": "https://drive.google.com/file/d/1RpE8lMoiE15Ethu83KXLlRfx3lN0Yo51/view?usp=sharing",
   "tarifs_titre": "Inscription",
-  "tarifs_texte": "3 séances d'essai gratuites et sans engagement avant de vous inscrire. Le Pass'Sport (50 € pour les 6-17 ans) est accepté. Pour une inscription complète : le formulaire de licence FFJDA signé, le dossier d'inscription du club et, pour une première saison, un certificat médical « apte à la compétition ». Règlement en une seule fois, par chèque, virement ou espèces. Pour connaître les tarifs, contactez le club.",
-  "tarifs": [],
+  "tarifs_texte": "3 séances d'essai gratuites et sans engagement avant de vous inscrire. \nL'aide Pass'Sport (50 € pour les 6-17 ans) est accepté au club. \nPour une inscription complète : le formulaire de licence FFJDA signé, le dossier d'inscription du club et, pour une première saison, un certificat médical « apte à la compétition ». \nRèglement comptant par chèque, virement ou espèces. \nPour connaître les tarifs, veuillez contacter le club. \n\nATTENTION : Aucun remboursement n'est envisageable une fois le paiement effectué. \nC’est pourquoi le club offre 3 cours d’essai gratuits : testez avant de vous inscrire.",
+  "tarifs": [
+    {
+      "categorie": "EVEIL JUDO ",
+      "prix": "180€"
+    },
+    {
+      "categorie": "BABY JUDO",
+      "prix": "180€"
+    },
+    {
+      "categorie": "POUSSINS à VETERANS",
+      "prix": "250€"
+    }
+  ],
   "essai_url": "https://drive.google.com/file/d/1dENaXs8r2NkhgQSKRs7qFNl7g9Z1u3cI/view?usp=sharing",
   "inscription_url": "https://drive.google.com/file/d/1ozom7xWcnHI7RFZQMVjStzrGJnMggwvI/view?usp=sharing",
   "licence_url": "https://docs.google.com/document/d/1FskMJL7B_oob4eY6iS-HCX2CGA86ruqz/edit?usp=sharing&ouid=115041776705070202694&rtpof=true&sd=true",
