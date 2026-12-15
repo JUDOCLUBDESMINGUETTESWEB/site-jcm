@@ -108,14 +108,17 @@ collections:
               - {label: Photo de la catégorie (facultative), name: image, widget: image, required: false}
           - {label: Titre des horaires, name: horaires_titre, widget: string}
           - {label: Texte des horaires, name: horaires_texte, widget: text}
-          - label: Horaires
+          - {label: Texte de présentation du groupe Élite (facultatif), name: elite_texte, widget: text, required: false}
+          - label: Horaires (planning de la semaine)
             name: horaires
             widget: list
             required: false
+            summary: "{{fields.jour}} {{fields.creneau}} – {{fields.groupe}}"
             fields:
-              - {label: Jour, name: jour, widget: string}
-              - {label: Créneau, name: creneau, widget: string}
-              - {label: Groupe, name: groupe, widget: string}
+              - {label: Jour, name: jour, widget: select, options: [Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche]}
+              - {label: "Créneau (ex. 18h00 - 19h00)", name: creneau, widget: string}
+              - {label: "Groupe (ex. Poussins, Élite 1)", name: groupe, widget: string}
+              - {label: "Catégorie (facultatif : sinon déduite du groupe ; tout groupe contenant Élite va dans Élite)", name: categorie, widget: string, required: false}
           - {label: Lien du planning (PDF), name: planning_url, widget: string}
           - {label: Titre des tarifs, name: tarifs_titre, widget: string}
           - {label: Texte des tarifs et de l'inscription, name: tarifs_texte, widget: text}
@@ -132,6 +135,7 @@ collections:
           - {label: Lieu d'entraînement, name: lieu, widget: string}
           - {label: Adresse, name: adresse, widget: string}
           - {label: E-mail du club, name: email, widget: string}
+          - {label: Lien Facebook, name: facebook, widget: string, required: false}
           - {label: Lien Instagram, name: instagram, widget: string}
           - {label: Lien LinkedIn, name: linkedin, widget: string}
           - {label: Titre de la galerie photos de l'accueil, name: galerie_titre, widget: string, required: false, default: La vie du club}
@@ -188,3 +192,83 @@ collections:
               - {label: Titre de la page, name: titre, widget: string}
               - {label: Adresse de la page (ne pas modifier), name: slug, widget: string}
               - {label: Texte de la page, name: texte, widget: markdown}
+  - name: boutique
+    label: Boutique
+    files:
+      - name: boutique
+        label: Boutique (afficher ou masquer, articles)
+        file: content/boutique.json
+        fields:
+          - {label: Afficher la boutique au public, name: actif, widget: boolean, default: true, hint: "Désactivé : le lien Boutique disparaît du menu et la page indique que la boutique est fermée."}
+          - {label: Texte d'introduction, name: intro, widget: text, required: false}
+          - label: Articles
+            name: items
+            widget: list
+            summary: "{{fields.nom}} – {{fields.prix}}"
+            fields:
+              - {label: Nom de l'article, name: nom, widget: string}
+              - {label: Prix (ex. 10 €), name: prix, widget: string}
+              - {label: Description, name: description, widget: text, required: false}
+              - {label: Photo, name: image, widget: image, required: false}
+              - {label: Disponible, name: dispo, widget: boolean, default: true}
+  - name: inscription
+    label: Page Inscription
+    files:
+      - name: inscription
+        label: Étapes d'inscription et Pass'Sport
+        file: content/inscription.json
+        fields:
+          - label: Étapes d'inscription
+            name: etapes
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - {label: Titre, name: titre, widget: string}
+              - {label: Texte, name: texte, widget: text}
+              - {label: Texte du bouton (facultatif), name: bouton, widget: string, required: false}
+              - {label: Lien du bouton, name: lien, widget: string, required: false}
+          - label: Bandeau Pass'Sport
+            name: pass
+            widget: object
+            fields:
+              - {label: Titre, name: titre, widget: string}
+              - {label: Texte, name: texte, widget: text}
+              - {label: Texte du bouton, name: bouton, widget: string}
+              - {label: Lien du bouton, name: lien, widget: string}
+  - name: documents
+    label: Bibliothèque de documents
+    files:
+      - name: documents
+        label: Documents à télécharger
+        file: content/documents.json
+        fields:
+          - label: Documents
+            name: items
+            widget: list
+            summary: "{{fields.categorie}} – {{fields.titre}}"
+            fields:
+              - {label: Titre, name: titre, widget: string}
+              - {label: "Rubrique (ex. Inscription, Vie du club)", name: categorie, widget: string}
+              - {label: Lien du document (Google Drive ou autre), name: url, widget: string}
+              - {label: Icône (un emoji), name: icone, widget: string, required: false}
+  - name: galeries
+    label: Galeries photos (Flashback)
+    files:
+      - name: galeries
+        label: Photos par saison
+        file: content/galeries.json
+        fields:
+          - label: Saisons
+            name: saisons
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - {label: Saison (ex. 2025-2026), name: nom, widget: string}
+              - label: Photos
+                name: photos
+                widget: list
+                required: false
+                summary: "{{fields.legende}}"
+                fields:
+                  - {label: Photo, name: image, widget: image}
+                  - {label: Légende (facultative), name: legende, widget: string, required: false}
