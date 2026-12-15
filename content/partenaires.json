@@ -13,6 +13,12 @@
       "url": "https://www.ffjudo.com/"
     },
     {
+      "type": "entreprise",
+      "nom": "ADIDAS",
+      "url": "https://www.adidas.fr/",
+      "logo": "/images/uploads/adidas.png"
+    },
+    {
       "type": "institution",
       "nom": "VILLE DE VENISSIEUX",
       "url": "https://venissieux.fr/",
