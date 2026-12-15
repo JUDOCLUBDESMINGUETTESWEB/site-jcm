@@ -1,0 +1,24 @@
+{
+ "actif": true,
+ "intro": "Les articles officiels du club. Pour commander, cliquez sur « Commander » : un e-mail s'ouvre vers le club.",
+ "items": [
+  {
+   "nom": "PATCH LOGO JCM",
+   "prix": "10 €",
+   "description": "Patch brodé du logo du Judo Club des Minguettes.",
+   "dispo": true
+  },
+  {
+   "nom": "KIMONO 750G ADIDAS BRODÉ",
+   "prix": "180 €",
+   "description": "Kimono Adidas 750 g, brodé.",
+   "dispo": true
+  },
+  {
+   "nom": "ENSEMBLE SURVÊTEMENT ADIDAS BRODÉ",
+   "prix": "100 €",
+   "description": "Ensemble de survêtement Adidas, brodé.",
+   "dispo": true
+  }
+ ]
+}

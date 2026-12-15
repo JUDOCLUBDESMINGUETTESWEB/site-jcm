@@ -1,0 +1,28 @@
+{
+ "etapes": [
+  {
+   "titre": "Essayez gratuitement",
+   "texte": "3 séances d'essai gratuites et sans engagement pour découvrir le club, les enseignants et l'ambiance (1 séance pour le Taïso).",
+   "bouton": "Fiche des cours d'essai",
+   "lien": "https://drive.google.com/file/d/1dENaXs8r2NkhgQSKRs7qFNl7g9Z1u3cI/view?usp=sharing"
+  },
+  {
+   "titre": "Constituez votre dossier",
+   "texte": "Licence FFJDA signée, dossier d'inscription du club et, pour une première saison, certificat médical « apte à la compétition ». Dès la 2e saison : questionnaire de santé et attestation médicale à la place du certificat.",
+   "bouton": "Voir les documents",
+   "lien": "#bibliotheque"
+  },
+  {
+   "titre": "Réglez et validez",
+   "texte": "Règlement du montant total en une seule fois : chèque, virement ou espèces. Première licence de judo (aucun club depuis 3 saisons) : passeport d'évolution offert, sinon 8 € TTC.",
+   "bouton": "Nous contacter",
+   "lien": "/contact.html"
+  }
+ ],
+ "pass": {
+  "titre": "Pass'Sport : 50 € d'aide",
+  "texte": "Une aide de 50 € pour les 6-17 ans éligibles, acceptée par le club. Vous avez déjà payé ? Apportez-nous votre code : le remboursement est prévu après vérification de votre éligibilité.",
+  "bouton": "Vérifier mon éligibilité",
+  "lien": "https://www.pass.sports.gouv.fr/"
+ }
+}
