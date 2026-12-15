@@ -3,18 +3,52 @@
   "valeurs": "Respect – Discipline – Confiance en soi",
   "accroche": "Club de judo mixte depuis plus de 20 ans à Vénissieux. Des cours encadrés par des professeurs diplômés, de 3 ans et demi à l'âge adulte.",
   "stats": [
-    {"valeur": 20, "suffixe": "+", "libelle": "ans d'existence"},
-    {"valeur": 4, "libelle": "groupes d'âge en judo"},
-    {"valeur": 3, "libelle": "séances d'essai gratuites"}
+    {
+      "valeur": 20,
+      "suffixe": "+",
+      "libelle": "ans d'expériences"
+    },
+    {
+      "valeur": 4,
+      "libelle": "Catégories d'âge en judo"
+    },
+    {
+      "valeur": 3,
+      "libelle": "séances d'essai gratuites"
+    }
   ],
   "club_titre": "Un club, tous les âges",
   "club_texte": "Un encadrement qualifié : les cours sont assurés par des professeurs diplômés, attentifs à la sécurité, à la pédagogie et à la progression de chaque pratiquant. Des groupes adaptés à chaque âge, dès 3 ans et demi, et des valeurs éducatives fortes : respect, maîtrise de soi, confiance en soi et entraide, sur et en dehors du tatami.",
   "cours": [
-    {"nom": "Éveil / Baby judo", "ages": "3 à 5 ans", "description": "Motricité, équilibre, coordination et confiance en soi, avec les premières valeurs du judo : respect, écoute et entraide. Un moment d'éveil sportif pour bien grandir en s'amusant."},
-    {"nom": "Mini-poussins / Poussins", "ages": "5 à 7 ans", "description": "Les bases techniques (chutes, déplacements, premières projections et immobilisations), à travers des exercices ludiques et éducatifs."},
-    {"nom": "Benjamins / Minimes", "ages": "8 à 11 ans", "description": "Perfectionnement des projections, immobilisations et enchaînements, avec la possibilité de découvrir la compétition dans un cadre éducatif et bienveillant."},
-    {"nom": "Cadets / Juniors / Seniors / Vétérans", "ages": "12 ans et plus", "description": "Perfectionnement technique, préparation physique, travail tactique et enchaînements debout/sol : loisir, passage de grades ou compétition."},
-    {"nom": "Taïso", "ages": "Adultes, adolescents, seniors", "description": "Cardio, renforcement, souplesse et équilibre, sans combat ni chute, à votre rythme. 1 h par semaine. 1 séance d'essai gratuite."}
+    {
+      "nom": "Éveil / Baby judo",
+      "ages": "3 à 5 ans",
+      "description": "Motricité, équilibre, coordination et confiance en soi, avec les premières valeurs du judo : respect, écoute et entraide. Un moment d'éveil sportif pour bien grandir en s'amusant.",
+      "image": "/images/uploads/baby.jpg"
+    },
+    {
+      "nom": "Mini-poussins / Poussins",
+      "ages": "5 à 7 ans",
+      "description": "Les bases techniques (chutes, déplacements, premières projections et immobilisations), à travers des exercices ludiques et éducatifs.",
+      "image": "/images/uploads/mini-poussins.jpg"
+    },
+    {
+      "nom": "Benjamins / Minimes",
+      "ages": "8 à 11 ans",
+      "description": "Perfectionnement des projections, immobilisations et enchaînements, avec la possibilité de découvrir la compétition dans un cadre éducatif et bienveillant.",
+      "image": "/images/uploads/benjamins-jcm.jpg"
+    },
+    {
+      "nom": "Cadets / Juniors / Seniors / Vétérans",
+      "ages": "12 ans et plus",
+      "description": "Perfectionnement technique, préparation physique, travail tactique et enchaînements debout/sol : loisir, passage de grades ou compétition.",
+      "image": "/images/uploads/cadets.jpg"
+    },
+    {
+      "nom": "Taïso",
+      "ages": "Adultes, adolescents, seniors",
+      "description": "Cardio, renforcement, souplesse et équilibre, sans combat ni chute, à votre rythme. 1 h par semaine. 1 séance d'essai gratuite."
+    }
   ],
   "horaires_titre": "Cours et horaires",
   "horaires_texte": "Saison 2026-2027. Téléchargez notre programme d'entraînement complet.",
