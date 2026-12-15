@@ -106,9 +106,11 @@ collections:
               - {label: Âges, name: ages, widget: string}
               - {label: Description, name: description, widget: text}
               - {label: Photo de la catégorie (facultative), name: image, widget: image, required: false}
+              - {label: "Adhésion annuelle (ex. 180 €)", name: prix, widget: string, required: false}
           - {label: Titre des horaires, name: horaires_titre, widget: string}
           - {label: Texte des horaires, name: horaires_texte, widget: text}
           - {label: Texte de présentation du groupe Élite (facultatif), name: elite_texte, widget: text, required: false}
+          - {label: "Adhésion annuelle du groupe Élite (ex. 250 €)", name: elite_prix, widget: string, required: false}
           - label: Horaires (planning de la semaine)
             name: horaires
             widget: list
@@ -118,7 +120,7 @@ collections:
               - {label: Jour, name: jour, widget: select, options: [Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche]}
               - {label: "Créneau (ex. 18h00 - 19h00)", name: creneau, widget: string}
               - {label: "Groupe (ex. Poussins, Élite 1)", name: groupe, widget: string}
-              - {label: "Catégorie (facultatif : sinon déduite du groupe ; tout groupe contenant Élite va dans Élite)", name: categorie, widget: string, required: false}
+              - {label: "Catégorie (facultatif : sinon déduite du groupe ; tout groupe contenant Élite va dans Élite ; plusieurs catégories possibles, séparées par une virgule)", name: categorie, widget: string, required: false}
           - {label: Lien du planning (PDF), name: planning_url, widget: string}
           - {label: Titre des tarifs, name: tarifs_titre, widget: string}
           - {label: Texte des tarifs et de l'inscription, name: tarifs_texte, widget: text}
