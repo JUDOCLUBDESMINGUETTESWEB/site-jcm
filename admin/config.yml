@@ -173,3 +173,18 @@ collections:
             fields:
               - {label: Nom affiché dans le menu, name: titre, widget: string}
               - {label: "Adresse du lien", name: lien, widget: string, hint: "Pages existantes : / (accueil), /inscription.html, /actus.html, /calendrier.html, /partenaires.html, /contact.html. Pages que vous créez : /p/ suivi de l'adresse de la page, par exemple /p/benevolat"}
+  - name: legal
+    label: Pages légales
+    files:
+      - name: legal
+        label: Mentions légales, confidentialité, accessibilité
+        file: content/legal.json
+        fields:
+          - label: Pages légales
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - {label: Titre de la page, name: titre, widget: string}
+              - {label: Adresse de la page (ne pas modifier), name: slug, widget: string}
+              - {label: Texte de la page, name: texte, widget: markdown}
