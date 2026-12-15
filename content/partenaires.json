@@ -5,6 +5,24 @@
       "nom": "BNP PARIBAS",
       "url": "https://fondation.bnpparibas/",
       "logo": "/images/uploads/maj-bnp.jpg"
+    },
+    {
+      "type": "entreprise",
+      "nom": "FRANCE JUDO",
+      "logo": "/images/uploads/france-judo.jpg",
+      "url": "https://www.ffjudo.com/"
+    },
+    {
+      "type": "institution",
+      "nom": "VILLE DE VENISSIEUX",
+      "url": "https://venissieux.fr/",
+      "logo": "/images/uploads/ville-de-venissieux.png"
+    },
+    {
+      "type": "institution",
+      "nom": "OMS VENISSIEUX",
+      "logo": "/images/uploads/oms-venissieux.png",
+      "url": "https://oms-venissieux.org/"
     }
   ]
 }
