@@ -1,1 +1,10 @@
-{"items":[]}
+{
+  "items": [
+    {
+      "type": "entreprise",
+      "nom": "BNP PARIBAS",
+      "url": "https://fondation.bnpparibas/",
+      "logo": "/images/uploads/bnp.jpg"
+    }
+  ]
+}
