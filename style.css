@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap");
+@font-face{font-family:"Outfit";src:url(/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--gi:#F3F6FA;--encre:#0B0F1A;--bleu:#2058B0;--ciel:#2E6BD0;--nuit:#0F2A5E;--rouge:#E00828;--gris:#5A6478;--ligne:#E3E8F0;--max:1160px;--r:24px;--box:min(1200px,calc(100% - 32px))}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;font:17px/1.65 "Inter",system-ui,sans-serif;color:var(--encre);background:#fff}
@@ -59,3 +60,4 @@ footer{background:var(--encre);color:#fff;padding:48px 0 26px;font-size:.95rem;m
 @media print{header,footer,.filtres,.hero,.no-print{display:none}}
 .texte{max-width:46em}.texte img{display:block;max-width:100%;height:auto;border-radius:24px;margin:14px 0}.texte h3,.texte h4{margin-top:1.4em}.texte ul,.texte ol{padding-left:1.3em}
 [hidden]{display:none!important}.galerie{columns:3 260px;column-gap:16px}.galerie figure{margin:0 0 16px;break-inside:avoid;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--ligne)}.galerie img{display:block;width:100%;height:auto}.galerie figcaption{padding:10px 14px;color:var(--gris);font-size:.92rem}
+.voile{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(15,42,94,.35))}.voile p{margin:0;max-width:20em}.mentions{margin-top:14px;font-size:.88rem;color:#C9D2E6}.mentions a{margin-right:14px}
