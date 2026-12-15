@@ -81,13 +81,13 @@ collections:
     label: Textes et réglages du site
     files:
       - name: site
-        label: Textes, cours, tarifs, liens
+        label: Textes, photos, cours, tarifs, liens
         file: content/site.json
         fields:
           - {label: Titre d'accueil, name: slogan, widget: string}
           - {label: Valeurs, name: valeurs, widget: string}
           - {label: Texte d'accueil, name: accroche, widget: text}
-          - {label: Photo de fond de l'accueil, name: hero_image, widget: image, required: false}
+          - {label: Photo de fond de l'accueil (grand bandeau bleu), name: hero_image, widget: image, required: false}
           - label: Chiffres clés
             name: stats
             widget: list
@@ -97,7 +97,7 @@ collections:
               - {label: Légende, name: libelle, widget: string}
           - {label: Titre de la présentation, name: club_titre, widget: string}
           - {label: Texte de présentation, name: club_texte, widget: text}
-          - label: Cours par âge
+          - label: Cours par âge (catégories)
             name: cours
             widget: list
             summary: "{{fields.nom}}"
@@ -105,6 +105,7 @@ collections:
               - {label: Nom, name: nom, widget: string}
               - {label: Âges, name: ages, widget: string}
               - {label: Description, name: description, widget: text}
+              - {label: Photo de la catégorie (facultative), name: image, widget: image, required: false}
           - {label: Titre des horaires, name: horaires_titre, widget: string}
           - {label: Texte des horaires, name: horaires_texte, widget: text}
           - label: Horaires
@@ -133,6 +134,15 @@ collections:
           - {label: E-mail du club, name: email, widget: string}
           - {label: Lien Instagram, name: instagram, widget: string}
           - {label: Lien LinkedIn, name: linkedin, widget: string}
+          - {label: Titre de la galerie photos de l'accueil, name: galerie_titre, widget: string, required: false, default: La vie du club}
+          - label: Galerie photos de l'accueil
+            name: galerie
+            widget: list
+            required: false
+            summary: "{{fields.legende}}"
+            fields:
+              - {label: Photo, name: image, widget: image}
+              - {label: Légende (facultative), name: legende, widget: string, required: false}
   - name: pages
     label: Pages du site
     files:
@@ -148,7 +158,7 @@ collections:
               - {label: Titre de la page, name: titre, widget: string}
               - {label: "Adresse de la page (minuscules, chiffres et tirets, sans accent ni espace : ex. benevolat)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', "Uniquement des minuscules, des chiffres et des tirets"]}
               - {label: Photo en haut de la page, name: image, widget: image, required: false}
-              - {label: Texte de la page, name: texte, widget: markdown}
+              - {label: Texte de la page (vous pouvez y insérer des photos), name: texte, widget: markdown}
   - name: menu
     label: Menu du site
     files:
@@ -162,4 +172,4 @@ collections:
             summary: "{{fields.titre}}"
             fields:
               - {label: Nom affiché dans le menu, name: titre, widget: string}
-              - {label: "Adresse du lien", name: lien, widget: string, hint: "Pages existantes : / (accueil), /inscription.html, /actus.html, /stages.html, /calendrier.html, /partenaires.html, /contact.html. Pages que vous créez : /p/ suivi de l'adresse de la page, par exemple /p/benevolat"}
+              - {label: "Adresse du lien", name: lien, widget: string, hint: "Pages existantes : / (accueil), /inscription.html, /actus.html, /calendrier.html, /partenaires.html, /contact.html. Pages que vous créez : /p/ suivi de l'adresse de la page, par exemple /p/benevolat"}
