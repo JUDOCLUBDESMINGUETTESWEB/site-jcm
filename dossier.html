@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dossier d'inscription en ligne – Judo Club des Minguettes</title><meta name="description" content="Remplissez et signez en ligne le dossier d'inscription du Judo Club des Minguettes à Vénissieux : informations, contacts d'urgence, conditions, droit à l'image et signature électronique.">
+<meta property="og:title" content="Dossier d'inscription en ligne – Judo Club des Minguettes"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/dossier.css">
+</head><body><a class="skip" href="#contenu">Aller au contenu</a><header id="top"></header><main id="contenu">
+<div class="hero petit"><div class="wrap"><div><p class="surtitre">Accueil / Inscription / Dossier en ligne</p><h1>Dossier d'inscription en ligne</h1><p>Remplissez, signez, c'est fait. Environ 5 minutes. Les champs marqués <b>*</b> sont obligatoires, les autres sont facultatifs.</p></div></div></div>
+
+<section><div class="wrap" style="display:block">
+<div class="avis"><b>À prévoir en plus :</b> le <b>certificat médical</b> de non contre-indication à la pratique du judo en compétition et le <b>règlement</b> de l'adhésion, à remettre au dojo (ils ne sont pas envoyés par ce formulaire).</div>
+
+<form id="dossier" name="dossier-inscription" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="dossier-inscription">
+<p class="cache"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="reference"><input type="hidden" name="horodatage"><input type="hidden" name="empreinte_sha256"><input type="hidden" name="version_conditions"><input type="hidden" name="agent_utilisateur"><input type="hidden" name="signature_png">
+
+<fieldset class="bloc"><legend><span class="num">1</span> L'adhérent</legend>
+<div class="g2">
+<label>Nom *<input name="nom" required autocomplete="family-name"></label>
+<label>Prénom *<input name="prenom" required autocomplete="given-name"></label>
+<div class="champ"><span class="lbl">Sexe *</span><div class="radios"><label><input type="radio" name="sexe" value="M" required> M</label><label><input type="radio" name="sexe" value="F"> F</label></div></div>
+<label>Date de naissance *<input type="date" name="naissance" id="naissance" required autocomplete="bday"></label>
+<label class="l2">Adresse postale *<input name="adresse" required autocomplete="street-address"></label>
+<label>Code postal *<input name="cp" required inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code"></label>
+<label>Ville *<input name="ville" required autocomplete="address-level2"></label>
+<label>Adresse e-mail * <small>(toute l'information liée à l'adhésion sera envoyée ici)</small><input type="email" name="email" id="email" required autocomplete="email"></label>
+<label>Confirmez l'adresse e-mail *<input type="email" id="email2" required autocomplete="off"></label>
+<label>Numéro de téléphone *<input type="tel" name="telephone" required autocomplete="tel"></label>
+<label>Grade de judo (couleur de ceinture) <em class="fac">facultatif</em><select name="grade"><option value="">—</option><option>Blanche</option><option>Blanche-jaune</option><option>Jaune</option><option>Jaune-orange</option><option>Orange</option><option>Orange-verte</option><option>Verte</option><option>Bleue</option><option>Marron</option><option>Noire</option><option>Pas encore / Débutant</option></select></label>
+<label>N° de licence judo <em class="fac">facultatif</em> <small>si déjà pratiqué les saisons passées</small><input name="licence"></label>
+</div></fieldset>
+
+<fieldset class="bloc"><legend><span class="num">2</span> Votre cours <em class="fac">facultatif</em></legend>
+<div class="g2">
+<label>Catégorie souhaitée<select name="categorie" id="categorie"><option value="">Je ne sais pas encore / à définir avec le club</option></select></label>
+<div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant" id="montant">Choisissez une catégorie</div></div>
+<label>Mode de règlement prévu<select name="reglement"><option value="">—</option><option>Espèces</option><option>Chèque en 1 fois</option><option>Chèques en plusieurs fois (jusqu'à 4)</option><option>Virement</option><option>À voir avec le club</option></select></label>
+<label>Code Pass'Sport <small>si vous avez droit à l'aide de 50 € (6-17 ans)</small><input name="pass_sport"></label>
+</div></fieldset>
+
+<fieldset class="bloc" id="bloc-resp" hidden><legend><span class="num">3</span> Responsable légal <small>(adhérent mineur)</small></legend>
+<div class="g2">
+<div class="champ"><span class="lbl">Civilité *</span><div class="radios"><label><input type="radio" name="resp_civilite" value="Madame"> Madame</label><label><input type="radio" name="resp_civilite" value="Monsieur"> Monsieur</label></div></div>
+<label>Lien avec l'adhérent *<select name="resp_lien"><option value="">—</option><option>Mère</option><option>Père</option><option>Tuteur / tutrice légal(e)</option><option>Autre titulaire de l'autorité parentale</option></select></label>
+<label>Nom *<input name="resp_nom"></label>
+<label>Prénom *<input name="resp_prenom"></label>
+<label>Téléphone *<input type="tel" name="resp_tel"></label>
+<label>E-mail *<input type="email" name="resp_email"></label>
+</div></fieldset>
+
+<fieldset class="bloc"><legend><span class="num">4</span> Contacts d'urgence</legend>
+<h3>Contact n°1</h3>
+<div class="g2">
+<div class="champ"><span class="lbl">Civilité *</span><div class="radios"><label><input type="radio" name="u1_civilite" value="Madame" required> Madame</label><label><input type="radio" name="u1_civilite" value="Monsieur"> Monsieur</label></div></div><span></span>
+<label>Nom *<input name="u1_nom" required></label>
+<label>Prénom *<input name="u1_prenom" required></label>
+<label>Téléphone *<input type="tel" name="u1_tel" required></label>
+<label>E-mail *<input type="email" name="u1_email" required></label>
+</div>
+<h3>Contact n°2 <em class="fac">facultatif</em></h3>
+<div class="g2">
+<div class="champ"><span class="lbl">Civilité</span><div class="radios"><label><input type="radio" name="u2_civilite" value="Madame"> Madame</label><label><input type="radio" name="u2_civilite" value="Monsieur"> Monsieur</label></div></div><span></span>
+<label>Nom<input name="u2_nom"></label><label>Prénom<input name="u2_prenom"></label>
+<label>Téléphone<input type="tel" name="u2_tel"></label>
+</div></fieldset>
+
+<fieldset class="bloc"><legend><span class="num">5</span> Conditions d'adhésion</legend>
+<p class="intro">Lisez les conditions ci-dessous (faites défiler), puis cochez les cases. Elles reprennent le dossier papier du club, complétées.</p>
+<div class="cg" id="cg" tabindex="0" aria-label="Conditions d'adhésion">
+<h3>Article 1 – Objet et engagement</h3>
+<p>L'adhésion au Judo Club des Minguettes (association loi 1901, SIREN 888 334 737, 1 Avenue Jean Cagne, 69200 Vénissieux – ci-après « le club ») est annuelle et vaut pour la saison sportive en cours. Le dépôt du dossier vaut engagement ferme de respecter la politique sportive et éducative du club et le règlement intérieur en vigueur, disponible au dojo et dans la bibliothèque de documents du site. Le dossier n'est validé que lorsqu'il est complet : formulaire signé, certificat médical, règlement intégral de l'adhésion et licence fédérale FFJDA.</p>
+<h3>Article 2 – Adhésion et règlement</h3>
+<p>Le montant total de l'adhésion est obligatoire pour valider le dossier. Il peut être réglé comptant, en une seule fois ou en plusieurs échéances (plusieurs chèques, jusqu'à quatre). L'adhérent s'engage à régler la totalité de la saison, y compris en cas de paiement échelonné. À défaut de règlement après relance, le club peut suspendre l'accès aux cours, sans préjudice de son droit au recouvrement.</p>
+<h3>Article 3 – Absence de remboursement</h3>
+<p>Conformément au règlement intérieur, aucun remboursement, total ou partiel, ne peut être effectué après le règlement de l'adhésion, notamment en cas d'arrêt de la pratique, d'absences, ou d'exclusion. À titre exceptionnel, le bureau du club peut examiner une demande écrite et justifiée (déménagement hors de l'agglomération, incapacité médicale durable et certifiée à pratiquer, fermeture du club). Toute décision est prise par le bureau, au prorata de la période restante, déduction faite des sommes déjà reversées à des tiers (licence fédérale, assurance).</p>
+<h3>Article 4 – Certificat médical</h3>
+<p>En déposant ce dossier, il est obligatoire de fournir un certificat médical de non contre-indication à la pratique du judo en compétition, conformément aux articles L231-2 et D231-1 du Code du sport. À défaut, le dossier est considéré comme incomplet et peut être refusé, et l'accès aux cours peut être suspendu. L'adhérent s'engage à signaler sans délai au club toute contre-indication ou évolution de son état de santé incompatible avec la pratique.</p>
+<h3>Article 5 – Mesures d'urgence</h3>
+<p>En signant ce dossier, vous autorisez expressément le club à prendre toute mesure d'urgence, dans le respect des dispositions légales en vigueur, en cas d'accident ou de blessure survenant lors des entraînements, compétitions ou stages : appel des services de secours, premiers soins, transport vers l'établissement de santé le plus proche et soins urgents jugés nécessaires par un médecin. Le club informe dans les meilleurs délais les contacts d'urgence indiqués. Le représentant légal d'un mineur est joint en priorité pour toute décision qui ne relève pas de l'urgence.</p>
+<h3>Article 6 – Assurance</h3>
+<p>La licence fédérale FFJDA comprend des garanties d'assurance dont le détail est communiqué par la fédération. Conformément à l'article L321-4 du Code du sport, le club informe l'adhérent de l'intérêt de souscrire un contrat d'assurance de personnes couvrant les dommages corporels auxquels sa pratique sportive peut l'exposer ; des garanties complémentaires peuvent être proposées avec la licence. L'adhérent reconnaît avoir reçu cette information.</p>
+<h3>Article 7 – Mineurs et responsabilité</h3>
+<p>La responsabilité du club s'exerce uniquement pendant les horaires d'entraînement encadrés et au sein du dojo, à compter de la prise en charge de l'enfant par l'enseignant. Les parents accompagnent l'enfant jusqu'au dojo, s'assurent de la présence de l'enseignant et reviennent le chercher à l'heure de fin du cours, sauf autorisation de repartir seul donnée ci-dessous. En dehors de ces horaires, les adhérents mineurs restent sous la responsabilité exclusive de leurs représentants légaux, conformément aux principes de la responsabilité parentale (articles 371-1 et suivants du Code civil).</p>
+<h3>Article 8 – Comportement et discipline</h3>
+<p>L'adhérent respecte le code moral du judo, les enseignants, ses partenaires, les locaux et le matériel, ainsi que les règles d'hygiène et de tenue. Tout manquement grave peut donner lieu à un avertissement, une suspension ou une exclusion décidée par le bureau, après avoir entendu l'intéressé (ou son représentant légal), sans remboursement de l'adhésion.</p>
+<h3>Article 9 – Effets personnels</h3>
+<p>Le club décline toute responsabilité en cas de perte, de vol ou de détérioration d'objets personnels (vêtements, bijoux, téléphones), sauf faute prouvée du club. Les bijoux doivent être retirés pour la sécurité de tous.</p>
+<h3>Article 10 – Droit à l'image</h3>
+<p>Le club peut réaliser des photographies ou vidéos lors des activités, compétitions, stages ou événements, et les utiliser sur ses supports de communication (site internet, réseaux sociaux, affiches, presse), sans contrepartie financière, pour la durée de l'adhésion et dans les archives du club. Le choix est exprimé ci-dessous. Il peut être modifié ou retiré à tout moment par écrit à <span data-mail>le club (voir page Contact)</span>, avec effet pour l'avenir : le club retire les images des supports numériques qu'il contrôle dans un délai raisonnable, sans pouvoir récupérer les supports imprimés déjà diffusés.</p>
+<h3>Article 11 – Données personnelles (RGPD)</h3>
+<p>Responsable du traitement : Judo Club des Minguettes, 1 Avenue Jean Cagne, 69200 Vénissieux, <span data-mail>le club (voir page Contact)</span>. Finalités : gestion de l'adhésion et de la licence FFJDA, sécurité des adhérents (contacts d'urgence), gestion comptable, information des adhérents, et communication (image, uniquement avec votre accord). Bases légales : exécution du contrat d'adhésion, obligations légales, intérêt légitime de gestion de l'association, consentement pour l'image. Destinataires : membres habilités du bureau et enseignants, la FFJDA et ses structures (ligue, comité) pour la licence, l'assureur, et l'hébergeur technique du site et du formulaire (Netlify). Conservation : le temps de la saison, puis 3 ans au plus pour le dossier d'adhésion ; 10 ans pour les pièces comptables. Aucun certificat médical ni numéro de sécurité sociale n'est collecté par ce formulaire. Droits : accès, rectification, effacement, limitation, opposition, portabilité et retrait du consentement, par écrit à <span data-mail>le club (voir page Contact)</span> ; réclamation possible auprès de la CNIL (www.cnil.fr).</p>
+<h3>Article 12 – Signature électronique et preuve</h3>
+<p>En cochant les cases, en saisissant son nom et en dessinant sa signature, le signataire exprime son consentement à l'ensemble du dossier. Cette signature électronique, associée à l'identité déclarée, au numéro de référence, à la date et l'heure et à l'empreinte numérique (SHA-256) du dossier, conservés par le club, vaut signature au sens des articles 1366 et 1367 du Code civil et du règlement européen eIDAS (UE n° 910/2014). Le signataire et le club conviennent que ces éléments sont admis comme preuve de l'accord, sauf preuve contraire (article 1368 du Code civil). Le signataire déclare être l'adhérent majeur ou le représentant légal de l'adhérent mineur, et atteste l'exactitude des informations fournies.</p>
+<h3>Article 13 – Règlement amiable et droit applicable</h3>
+<p>Le présent dossier est soumis au droit français. En cas de difficulté, les parties recherchent d'abord une solution amiable avec le bureau du club, avant toute action devant les juridictions compétentes. Le club peut faire évoluer son règlement intérieur ; les adhérents en sont informés.</p>
+</div>
+<div class="cases">
+<label class="case"><input type="checkbox" name="ok_conditions" value="oui" required> <span>J'ai lu et j'accepte les conditions d'adhésion ci-dessus et <b>le règlement intérieur du club</b>. *</span></label>
+<label class="case"><input type="checkbox" name="ok_urgence" value="oui" required> <span>J'autorise le club à prendre les mesures d'urgence décrites à l'article 5. *</span></label>
+<label class="case"><input type="checkbox" name="ok_assurance" value="oui" required> <span>J'ai été informé(e) de l'intérêt de souscrire une assurance individuelle accident (article 6). *</span></label>
+<label class="case"><input type="checkbox" name="ok_certificat" value="oui" required> <span>Je m'engage à remettre au club le certificat médical et le règlement de l'adhésion pour valider mon dossier. *</span></label>
+<label class="case" id="case-mineur" hidden><input type="checkbox" name="ok_mineur" value="oui"> <span>Je reconnais avoir pris connaissance des règles de responsabilité applicables aux mineurs (article 7). *</span></label>
+</div>
+<div class="champ" id="sortie" hidden><span class="lbl">L'enfant est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="sortie_seul" value="Oui"> Oui</label><label><input type="radio" name="sortie_seul" value="Non"> Non, un adulte vient le chercher</label></div></div>
+<div class="champ"><span class="lbl">Droit à l'image (article 10) *</span>
+<div class="radios col"><label><input type="radio" name="image" value="Autorise" required> J'autorise le club à utiliser l'image de mon enfant ou ma propre image (adhérent majeur) à des fins de communication, sans contrepartie financière.</label>
+<label><input type="radio" name="image" value="Refuse"> Je n'autorise pas le club à diffuser l'image de mon enfant ou ma propre image (adhérent majeur), sur quelque support que ce soit.</label></div></div>
+</fieldset>
+
+<fieldset class="bloc"><legend><span class="num">6</span> Signature</legend>
+<div class="g2">
+<label>Fait à *<input name="fait_a" required></label>
+<label>Le<input name="fait_le" id="fait_le" readonly></label>
+<label>Nom et prénom du signataire *<input name="signataire" id="signataire" required></label>
+<label>Qualité du signataire *<select name="qualite" id="qualite" required><option value="">—</option><option value="Adhérent majeur">Adhérent majeur</option><option value="Représentant légal">Représentant légal de l'adhérent mineur</option></select></label>
+</div>
+<div class="champ"><span class="lbl">Votre signature * <small>(dessinez avec le doigt ou la souris)</small></span>
+<div class="sigbox"><canvas id="sig" width="700" height="220" aria-label="Zone de signature"></canvas></div>
+<button type="button" class="lien-btn" id="sig-raz">Effacer la signature</button></div>
+<label class="case"><input type="checkbox" name="ok_signature" value="oui" required> <span>Je certifie l'exactitude de ces informations et je signe électroniquement ce dossier : <b>« Lu et approuvé »</b>. *</span></label>
+<p id="erreur" class="erreur" role="alert" hidden></p>
+<div class="btns"><button class="btn sombre plein" type="submit" id="envoyer">Signer et envoyer mon dossier</button></div>
+</fieldset>
+</form>
+
+<div id="confirmation" hidden>
+<div class="ok"><div class="ico">✅</div><h2>Dossier envoyé et signé</h2>
+<p>Merci ! Votre dossier est enregistré sous la référence <b id="ref-aff"></b>. Conservez-la.</p>
+<p><b>Dernière étape :</b> remettez au dojo le <b>certificat médical</b> et le <b>règlement</b> de l'adhésion. Enregistrez dès maintenant une copie de votre dossier signé :</p>
+<div class="btns"><button class="btn sombre plein" type="button" id="imprimer">Enregistrer / imprimer mon dossier (PDF)</button><a class="btn sombre" href="/inscription.html">Retour à l'inscription</a></div></div>
+<div id="recap"></div>
+</div>
+</div></section>
+</main><footer id="bas"></footer><script src="/app.js"></script><script src="/dossier.js"></script></body></html>
