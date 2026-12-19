@@ -141,15 +141,57 @@ async function fabriquerPdf(d, mailClub) {
   return Buffer.from(await pdf.save());
 }
 
+
+async function fabriquerPdfPartenaire(d) {
+  const pdf = await PDFDocument.create();
+  const f = await pdf.embedFont(StandardFonts.Helvetica), fb = await pdf.embedFont(StandardFonts.HelveticaBold);
+  const page = pdf.addPage([W, H]); let y = H - 96;
+  const txt = (t, x, yy, size = 10, font = f, color = NOIR) => page.drawText(propre(t, font), { x, y: yy, size, font, color });
+  page.drawRectangle({ x: 0, y: H - 78, width: W, height: 78, color: BLEU });
+  txt('DEMANDE DE PARTENARIAT', M, H - 38, 20, fb, rgb(1, 1, 1));
+  txt('JUDO CLUB DES MINGUETTES', M, H - 58, 11, f, rgb(0.85, 0.9, 1));
+  txt('Ref. ' + (d.reference || ''), W - M - 170, H - 38, 10, fb, rgb(1, 1, 1));
+  const pro = d.profil === 'Une entreprise' || d.profil === 'Un organisme';
+  const lignesChamps = [['Je suis', d.profil], ['Interesse par', d.interet], [pro ? 'Raison sociale' : 'Nom et prenom', d.nom_raison]];
+  if (pro) { lignesChamps.push(['SIRET / SIREN', d.siret]); lignesChamps.push(['Personne en charge', d.contact_nom]); }
+  lignesChamps.push(['Telephone', d.tel], ['Adresse e-mail', d.email]);
+  for (const [lab, val] of lignesChamps) {
+    page.drawRectangle({ x: M, y: y - 30, width: W - 2 * M, height: 30, borderColor: LIGNE, borderWidth: 0.8 });
+    txt(lab.toUpperCase(), M + 6, y - 10, 7, f, GRIS);
+    txt(lignes(val || '', fb, 11, W - 2 * M - 12)[0] || '', M + 6, y - 23, 11, fb); y -= 30;
+  }
+  y -= 14; txt('MESSAGE', M, y - 8, 9, fb, BLEU); y -= 18;
+  for (const l of lignes(d.message || '', f, 10.5, W - 2 * M)) { if (y < M + 40) break; txt(l, M, y - 9, 10.5); y -= 14; }
+  txt('Recu le ' + (d.horodatage || d.created_at || '') + ' - Reponse promise sous 5 jours ouvres.', M, 30, 8, f, GRIS);
+  return Buffer.from(await pdf.save());
+}
+
 exports.fabriquerPdf = fabriquerPdf;
 
 exports.handler = async (event) => {
   try {
     const p = JSON.parse(event.body).payload;
-    if (!p || p.form_name !== 'dossier-inscription') return { statusCode: 200, body: 'ignore' };
+    if (!p || (p.form_name !== 'dossier-inscription' && p.form_name !== 'partenaire')) return { statusCode: 200, body: 'ignore' };
     const d = p.data || {};
     const cle = process.env.RESEND_API_KEY, club = process.env.MAIL_CLUB;
     if (!cle || !club) return { statusCode: 200, body: 'config manquante' };
+    if (p.form_name === 'partenaire') {
+      d.horodatage = d.horodatage || new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
+      const pdfP = await fabriquerPdfPartenaire(d);
+      const nomP = ('Partenaire-' + (d.nom_raison || 'demande') + '-' + (d.reference || '')).replace(/[^A-Za-z0-9._-]+/g, '_') + '.pdf';
+      const rp = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + cle, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: 'Dossiers JCM <onboarding@resend.dev>', to: [club],
+          subject: 'Demande de partenariat : ' + (d.nom_raison || '') + ' (' + (d.interet || '') + ') ' + (d.reference || ''),
+          text: 'Nouvelle demande de partenariat.\n\nProfil : ' + (d.profil || '') + '\nInteresse par : ' + (d.interet || '') + '\nNom / raison sociale : ' + (d.nom_raison || '') + '\nTelephone : ' + (d.tel || '') + '\nE-mail : ' + (d.email || '') + '\nReference : ' + (d.reference || '') + '\n\nLa demande complete est en piece jointe (PDF). Reponse promise sous 5 jours ouvres.',
+          reply_to: d.email || undefined,
+          attachments: [{ filename: nomP, content: pdfP.toString('base64') }]
+        })
+      });
+      return { statusCode: 200, body: 'mail partenaire ' + rp.status };
+    }
     const pdf = await fabriquerPdf(d, club);
     const nom = ('Dossier-' + (d.nom || 'adherent') + '-' + (d.prenom || '') + '-' + (d.reference || '')).replace(/[^A-Za-z0-9._-]+/g, '_') + '.pdf';
     const r = await fetch('https://api.resend.com/emails', {
