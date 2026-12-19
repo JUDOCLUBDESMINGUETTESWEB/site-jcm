@@ -16,8 +16,8 @@
 
 <fieldset class="bloc"><legend><span class="num">1</span> <span id="lg1">L'adhérent</span></legend>
 <div class="g2">
-<label class="l2">Nombre d'enfants à inscrire <small>(choisissez 2 ou plus pour faire une inscription groupée : les coordonnées et les contacts d'urgence ne sont à remplir qu'une seule fois)</small><select name="nb_enfants" id="nb"><option value="1">1 adhérent</option><option value="2">2 enfants</option><option value="3">3 enfants</option><option value="4">4 enfants</option><option value="5">5 enfants</option></select></label>
-<p class="note l2" id="note-commun" hidden>Les coordonnées (adresse, e-mail, téléphone) ci-dessous sont <b>communes à tous les enfants inscrits</b>. Les informations propres à chaque enfant sont à compléter plus bas.</p>
+<label class="l2">Nombre d'adhérents à inscrire <small>(2 ou plus = inscription groupée : les coordonnées et les contacts d'urgence ne sont à remplir qu'une seule fois)</small><select name="nb_enfants" id="nb"><option value="1">1 adhérent</option><option value="2">2 adhérents</option><option value="3">3 adhérents</option><option value="4">4 adhérents</option><option value="5">5 adhérents</option></select></label>
+<p class="note l2" id="note-commun" hidden>Les coordonnées (adresse, e-mail, téléphone) ci-dessous sont <b>communes à tous les adhérents inscrits</b>. Les informations propres à chaque adhérent sont à compléter plus bas.</p>
 <label>Nom *<input name="nom" required autocomplete="family-name"></label>
 <label>Prénom *<input name="prenom" required autocomplete="given-name"></label>
 <div class="champ"><span class="lbl">Sexe *</span><div class="radios"><label><input type="radio" name="sexe" value="M" required> M</label><label><input type="radio" name="sexe" value="F"> F</label></div></div>
@@ -27,7 +27,7 @@
 <label>Ville *<input name="ville" required autocomplete="address-level2"></label>
 <label>Adresse e-mail * <small>(toute l'information liée à l'adhésion sera envoyée ici)</small><input type="email" name="email" id="email" required autocomplete="email"></label>
 <label>Confirmez l'adresse e-mail *<input type="email" id="email2" required autocomplete="off"></label>
-<label>Numéro de téléphone *<input type="tel" name="telephone" required autocomplete="tel"></label>
+<label>Numéro de téléphone <span id="tel-ast">*</span><small id="tel-aide"> obligatoire pour un adhérent majeur</small><input type="tel" name="telephone" autocomplete="tel"></label>
 <label>Grade de judo (couleur de ceinture) <em class="fac">facultatif</em><select name="grade"><option value="">—</option><option>Blanche</option><option>Blanche-jaune</option><option>Jaune</option><option>Jaune-orange</option><option>Orange</option><option>Orange-verte</option><option>Verte</option><option>Bleue</option><option>Marron</option><option>Noire</option><option>Pas encore / Débutant</option></select></label>
 <label>N° de licence judo <em class="fac">facultatif</em> <small>si déjà pratiqué les saisons passées</small><input name="licence"></label>
 </div></fieldset>
@@ -40,7 +40,7 @@
 <label>Code Pass'Sport <small>si vous avez droit à l'aide de 50 € (6-17 ans)</small><input name="pass_sport"></label>
 </div></fieldset>
 
-<fieldset class="bloc enfant" data-n="2" hidden><legend><span class="num">+</span> Enfant n°2</legend>
+<fieldset class="bloc enfant" data-n="2" hidden><legend><span class="num">+</span> Adhérent n°2</legend>
 <div class="g2">
 <label>Nom *<input name="e2_nom"></label>
 <label>Prénom *<input name="e2_prenom"></label>
@@ -51,9 +51,9 @@
 <label>Catégorie souhaitée <em class="fac">facultatif</em><select name="e2_categorie" class="cat"><option value="">À définir avec le club</option></select></label>
 <div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant vide">Choisissez une catégorie</div></div>
 <label>Code Pass'Sport <em class="fac">facultatif</em><input name="e2_pass_sport"></label>
-<div class="champ"><span class="lbl">Peut quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e2_sortie" value="Oui"> Oui</label><label><input type="radio" name="e2_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
+<div class="champ sortie-e" hidden><span class="lbl">Cet adhérent mineur est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e2_sortie" value="Oui"> Oui</label><label><input type="radio" name="e2_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
 </div></fieldset>
-<fieldset class="bloc enfant" data-n="3" hidden><legend><span class="num">+</span> Enfant n°3</legend>
+<fieldset class="bloc enfant" data-n="3" hidden><legend><span class="num">+</span> Adhérent n°3</legend>
 <div class="g2">
 <label>Nom *<input name="e3_nom"></label>
 <label>Prénom *<input name="e3_prenom"></label>
@@ -64,9 +64,9 @@
 <label>Catégorie souhaitée <em class="fac">facultatif</em><select name="e3_categorie" class="cat"><option value="">À définir avec le club</option></select></label>
 <div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant vide">Choisissez une catégorie</div></div>
 <label>Code Pass'Sport <em class="fac">facultatif</em><input name="e3_pass_sport"></label>
-<div class="champ"><span class="lbl">Peut quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e3_sortie" value="Oui"> Oui</label><label><input type="radio" name="e3_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
+<div class="champ sortie-e" hidden><span class="lbl">Cet adhérent mineur est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e3_sortie" value="Oui"> Oui</label><label><input type="radio" name="e3_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
 </div></fieldset>
-<fieldset class="bloc enfant" data-n="4" hidden><legend><span class="num">+</span> Enfant n°4</legend>
+<fieldset class="bloc enfant" data-n="4" hidden><legend><span class="num">+</span> Adhérent n°4</legend>
 <div class="g2">
 <label>Nom *<input name="e4_nom"></label>
 <label>Prénom *<input name="e4_prenom"></label>
@@ -77,9 +77,9 @@
 <label>Catégorie souhaitée <em class="fac">facultatif</em><select name="e4_categorie" class="cat"><option value="">À définir avec le club</option></select></label>
 <div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant vide">Choisissez une catégorie</div></div>
 <label>Code Pass'Sport <em class="fac">facultatif</em><input name="e4_pass_sport"></label>
-<div class="champ"><span class="lbl">Peut quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e4_sortie" value="Oui"> Oui</label><label><input type="radio" name="e4_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
+<div class="champ sortie-e" hidden><span class="lbl">Cet adhérent mineur est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e4_sortie" value="Oui"> Oui</label><label><input type="radio" name="e4_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
 </div></fieldset>
-<fieldset class="bloc enfant" data-n="5" hidden><legend><span class="num">+</span> Enfant n°5</legend>
+<fieldset class="bloc enfant" data-n="5" hidden><legend><span class="num">+</span> Adhérent n°5</legend>
 <div class="g2">
 <label>Nom *<input name="e5_nom"></label>
 <label>Prénom *<input name="e5_prenom"></label>
@@ -90,9 +90,9 @@
 <label>Catégorie souhaitée <em class="fac">facultatif</em><select name="e5_categorie" class="cat"><option value="">À définir avec le club</option></select></label>
 <div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant vide">Choisissez une catégorie</div></div>
 <label>Code Pass'Sport <em class="fac">facultatif</em><input name="e5_pass_sport"></label>
-<div class="champ"><span class="lbl">Peut quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e5_sortie" value="Oui"> Oui</label><label><input type="radio" name="e5_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
+<div class="champ sortie-e" hidden><span class="lbl">Cet adhérent mineur est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e5_sortie" value="Oui"> Oui</label><label><input type="radio" name="e5_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
 </div></fieldset>
-<fieldset class="bloc" id="bloc-resp" hidden><legend><span class="num">3</span> Parent / responsable légal <small>(commun à tous les enfants inscrits)</small></legend>
+<fieldset class="bloc" id="bloc-resp" hidden><legend><span class="num">3</span> Responsable légal <small>(adhérent mineur, commun à tous les mineurs inscrits)</small></legend>
 <div class="g2">
 <div class="champ"><span class="lbl">Civilité *</span><div class="radios"><label><input type="radio" name="resp_civilite" value="Madame"> Madame</label><label><input type="radio" name="resp_civilite" value="Monsieur"> Monsieur</label></div></div>
 <label>Lien avec l'adhérent *<select name="resp_lien"><option value="">—</option><option>Mère</option><option>Père</option><option>Tuteur / tutrice légal(e)</option><option>Autre titulaire de l'autorité parentale</option></select></label>
@@ -102,7 +102,7 @@
 <label>E-mail *<input type="email" name="resp_email"></label>
 </div></fieldset>
 
-<fieldset class="bloc"><legend><span class="num">4</span> Contacts d'urgence <small>(communs à tous les enfants inscrits)</small></legend>
+<fieldset class="bloc"><legend><span class="num">4</span> Contacts d'urgence <small>(communs à tous les adhérents inscrits)</small></legend>
 <h3>Contact n°1</h3>
 <div class="g2">
 <div class="champ"><span class="lbl">Civilité *</span><div class="radios"><label><input type="radio" name="u1_civilite" value="Madame" required> Madame</label><label><input type="radio" name="u1_civilite" value="Monsieur"> Monsieur</label></div></div><span></span>
@@ -122,7 +122,7 @@
 <p class="intro">Lisez les conditions ci-dessous (faites défiler), puis cochez les cases. Elles reprennent le dossier papier du club, complétées.</p>
 <div class="cg" id="cg" tabindex="0" aria-label="Conditions d'adhésion">
 <h3>Article 1 – Objet et engagement</h3>
-<p>L'adhésion au Judo Club des Minguettes (association loi 1901, SIREN 888 334 737, 1 Avenue Jean Cagne, 69200 Vénissieux – ci-après « le club ») est annuelle et vaut pour la saison sportive en cours. Le dépôt du dossier vaut engagement ferme de respecter la politique sportive et éducative du club et le règlement intérieur en vigueur, disponible au dojo et dans la bibliothèque de documents du site. Le dossier n'est validé que lorsqu'il est complet : formulaire signé, certificat médical, règlement intégral de l'adhésion et licence fédérale FFJDA. Lorsque plusieurs enfants d'un même foyer sont inscrits par le même dossier, les présentes conditions s'appliquent à chacun d'eux et le signataire s'engage pour l'ensemble des adhérents inscrits.</p>
+<p>L'adhésion au Judo Club des Minguettes (association loi 1901, SIREN 888 334 737, 1 Avenue Jean Cagne, 69200 Vénissieux – ci-après « le club ») est annuelle et vaut pour la saison sportive en cours. Le dépôt du dossier vaut engagement ferme de respecter la politique sportive et éducative du club et le règlement intérieur en vigueur, disponible au dojo et dans la bibliothèque de documents du site. Le dossier n'est validé que lorsqu'il est complet : formulaire signé, certificat médical, règlement intégral de l'adhésion et licence fédérale FFJDA. Lorsque plusieurs adhérents d'un même foyer sont inscrits par le même dossier, les présentes conditions s'appliquent à chacun d'eux et le signataire s'engage pour l'ensemble des adhérents inscrits.</p>
 <h3>Article 2 – Adhésion et règlement</h3>
 <p>Le montant total de l'adhésion est obligatoire pour valider le dossier. Il peut être réglé comptant, en une seule fois ou en plusieurs échéances (plusieurs chèques, jusqu'à quatre). L'adhérent s'engage à régler la totalité de la saison, y compris en cas de paiement échelonné. À défaut de règlement après relance, le club peut suspendre l'accès aux cours, sans préjudice de son droit au recouvrement.</p>
 <h3>Article 3 – Absence de remboursement</h3>
@@ -153,9 +153,9 @@
 <label class="case"><input type="checkbox" name="ok_urgence" value="oui" required> <span>J'autorise le club à prendre les mesures d'urgence décrites à l'article 5. *</span></label>
 <label class="case"><input type="checkbox" name="ok_assurance" value="oui" required> <span>J'ai été informé(e) de l'intérêt de souscrire une assurance individuelle accident (article 6). *</span></label>
 <label class="case"><input type="checkbox" name="ok_certificat" value="oui" required> <span>Je m'engage à remettre au club le certificat médical et le règlement de l'adhésion pour valider mon dossier. *</span></label>
-<label class="case" id="case-mineur" hidden><input type="checkbox" name="ok_mineur" value="oui"> <span>Je reconnais avoir pris connaissance des règles de responsabilité applicables aux mineurs (article 7), pour chacun des enfants inscrits. *</span></label>
+<label class="case" id="case-mineur" hidden><input type="checkbox" name="ok_mineur" value="oui"> <span>Je reconnais avoir pris connaissance des règles de responsabilité applicables aux mineurs (article 7), pour chacun des adhérents mineurs inscrits. *</span></label>
 </div>
-<div class="champ" id="sortie" hidden><span class="lbl">L'enfant est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="sortie_seul" value="Oui"> Oui</label><label><input type="radio" name="sortie_seul" value="Non"> Non, un adulte vient le chercher</label></div></div>
+<div class="champ" id="sortie" hidden><span class="lbl">L'adhérent mineur est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="sortie_seul" value="Oui"> Oui</label><label><input type="radio" name="sortie_seul" value="Non"> Non, un adulte vient le chercher</label></div></div>
 <div class="champ"><span class="lbl">Droit à l'image (article 10) *</span>
 <div class="radios col"><label><input type="radio" name="image" value="Autorise" required> J'autorise le club à utiliser l'image de mon enfant ou ma propre image (adhérent majeur) à des fins de communication, sans contrepartie financière.</label>
 <label><input type="radio" name="image" value="Refuse"> Je n'autorise pas le club à diffuser l'image de mon enfant ou ma propre image (adhérent majeur), sur quelque support que ce soit.</label></div></div>
