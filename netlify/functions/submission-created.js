@@ -59,24 +59,33 @@ async function fabriquerPdf(d, mailClub) {
   txt('Signe electroniquement', W - M - 150, H - 54, 8, f, rgb(0.85, 0.9, 1));
   y = H - 96;
 
-  titre("Informations concernant l'adherent");
+  titre(parseInt(d.nb_enfants || '1', 10) >= 2 ? "Enfant n°1 et coordonnees communes a la famille" : "Informations concernant l'adherent");
   rang([['NOM', (d.nom || '').toUpperCase(), 2], ['PRENOM', d.prenom, 2], ['SEXE', d.sexe === 'F' ? 'F' : 'M', 0.7], ['DATE DE NAISSANCE', (d.naissance || '').split('-').reverse().join('/'), 1.3]]);
   rang([['ADRESSE POSTALE', d.adresse, 3], ['CODE POSTAL ET VILLE', (d.cp || '') + ' ' + (d.ville || ''), 2]]);
   rang([['ADRESSE MAIL', d.email, 3], ['NUMERO DE TELEPHONE', d.telephone, 2]]);
   rang([['GRADE DE JUDO (ceinture)', d.grade, 2], ['NUMERO DE LICENCE JUDO', d.licence, 2], ['CATEGORIE SOUHAITEE', d.categorie, 4]]);
   rang([['MODE DE REGLEMENT PREVU', d.reglement, 3], ["CODE PASS'SPORT", d.pass_sport, 2]]);
 
-  if (d.resp_nom) {
-    titre('Responsable legal (adherent mineur)');
-    rang([['CIVILITE', d.resp_civilite, 1], ['NOM', (d.resp_nom || '').toUpperCase(), 2], ['PRENOM', d.resp_prenom, 2], ['LIEN', d.resp_lien, 2]]);
-    rang([['TELEPHONE', d.resp_tel, 2], ['ADRESSE MAIL', d.resp_email, 3], ["PEUT QUITTER SEUL LE DOJO", d.sortie_seul, 2]]);
+  const nbE = Math.min(parseInt(d.nb_enfants || '1', 10) || 1, 5);
+  for (let k = 2; k <= nbE; k++) {
+    if (!d['e' + k + '_nom']) continue;
+    titre('Adherent n°' + k + ' (enfant)');
+    rang([['NOM', (d['e' + k + '_nom'] || '').toUpperCase(), 2], ['PRENOM', d['e' + k + '_prenom'], 2], ['SEXE', d['e' + k + '_sexe'], 0.7], ['DATE DE NAISSANCE', (d['e' + k + '_naissance'] || '').split('-').reverse().join('/'), 1.3]]);
+    rang([['GRADE DE JUDO', d['e' + k + '_grade'], 1.5], ['NUMERO DE LICENCE', d['e' + k + '_licence'], 1.5], ['CATEGORIE SOUHAITEE', d['e' + k + '_categorie'], 3]]);
+    rang([["CODE PASS'SPORT", d['e' + k + '_pass_sport'], 2], ['PEUT QUITTER SEUL LE DOJO', d['e' + k + '_sortie'], 2]]);
   }
 
-  titre("Contacts d'urgence");
+  if (d.resp_nom) {
+    titre('Parent / responsable legal (commun a tous les enfants)');
+    rang([['CIVILITE', d.resp_civilite, 1], ['NOM', (d.resp_nom || '').toUpperCase(), 2], ['PRENOM', d.resp_prenom, 2], ['LIEN', d.resp_lien, 2]]);
+    rang([['TELEPHONE', d.resp_tel, 2], ['ADRESSE MAIL', d.resp_email, 3], [nbE >= 2 ? 'ENFANT 1 : QUITTE SEUL LE DOJO' : 'PEUT QUITTER SEUL LE DOJO', d.sortie_seul, 2]]);
+  }
+
+  titre("Contacts d'urgence (communs a tous les enfants)");
   rang([['CIVILITE (n°1)', d.u1_civilite, 1.2], ['NOM', (d.u1_nom || '').toUpperCase(), 2], ['PRENOM', d.u1_prenom, 2], ['TELEPHONE', d.u1_tel, 2], ['ADRESSE MAIL', d.u1_email, 3]]);
   if (d.u2_nom) rang([['CIVILITE (n°2)', d.u2_civilite, 1.2], ['NOM', (d.u2_nom || '').toUpperCase(), 2], ['PRENOM', d.u2_prenom, 2], ['TELEPHONE', d.u2_tel, 2]]);
 
-  titre('Cadre reserve au club lors du reglement');
+  garde(190); titre('Cadre reserve au club lors du reglement');
   garde(110);
   const lib = ['ESPECES', 'CHEQUE 1 (N°', 'CHEQUE 2 (N°', 'CHEQUE 3 (N°', 'CHEQUE 4 (N°', 'TOTAL'];
   for (const l of lib) { page.drawRectangle({ x: M, y: y - 17, width: W - 2 * M, height: 17, borderColor: LIGNE, borderWidth: 0.8 }); txt(l, M + 6, y - 12, 9, fb); y -= 17; }
