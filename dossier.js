@@ -1,26 +1,39 @@
 (()=>{
 const F=document.getElementById('dossier');if(!F)return;
 const $=s=>F.querySelector(s),V=n=>(F.elements[n]||{}).value||'';
-const VERSION='CG-2026-12-v1';let MAIL='le club';
+const VERSION='CG-2026-12-v2';let MAIL='le club';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sel=$('#categorie'),mont=$('#montant');let CAT={};
-mont.classList.add('vide');
+const sels=[].slice.call(F.querySelectorAll('select.cat'));let CAT={};
+const montDe=sl=>{const g=sl.closest('.g2');return g&&g.querySelector('.montant')};
+function majMont(sl){const m=montDe(sl);if(!m)return;const k=sl.value;if(!k){m.textContent='Choisissez une catégorie';m.className='montant vide';return}const p=CAT[k];m.textContent=p||'Nous contacter';m.className='montant'+(p?'':' vide')}
+sels.forEach(sl=>sl.addEventListener('change',()=>majMont(sl)));
 fetch('/content/site.json').then(r=>r.json()).then(s=>{
- (s.cours||[]).forEach(c=>{CAT[c.nom]=c.prix||'';sel.add(new Option(c.nom+(c.ages?' ('+c.ages+')':''),c.nom))});
- CAT['Élite']=s.elite_prix||'';sel.add(new Option('Élite (compétition)','Élite'));
+ (s.cours||[]).forEach(c=>{CAT[c.nom]=c.prix||'';sels.forEach(sl=>sl.add(new Option(c.nom+(c.ages?' ('+c.ages+')':''),c.nom)))});
+ CAT['Élite']=s.elite_prix||'';sels.forEach(sl=>sl.add(new Option('Élite (compétition)','Élite')));
  if(s.email){MAIL=s.email;document.querySelectorAll('[data-mail]').forEach(e=>{e.textContent=s.email})}
 }).catch(()=>{});
-sel.onchange=()=>{const k=sel.value;if(!k){mont.textContent='Choisissez une catégorie';mont.className='montant vide';return}
- const p=CAT[k];mont.textContent=p||'Nous contacter';mont.className='montant'+(p?'':' vide')};
 const nais=$('#naissance'),resp=$('#bloc-resp'),qual=$('#qualite');
 function age(d){if(!d)return null;const n=new Date(d),t=new Date();let a=t.getFullYear()-n.getFullYear();const m=t.getMonth()-n.getMonth();if(m<0||(m===0&&t.getDate()<n.getDate()))a--;return a}
-function maj(){const a=age(nais.value),min=a!==null&&a<18;
- resp.hidden=!min;$('#case-mineur').hidden=!min;$('#sortie').hidden=!min;
- ['resp_nom','resp_prenom','resp_tel','resp_email','resp_lien'].forEach(n=>{const e=F.elements[n];e.required=min;e.disabled=!min});
+const nb=$('#nb'),blocs=[].slice.call(F.querySelectorAll('.enfant'));
+const SORTIE1=[].slice.call(F.querySelectorAll('[name="sortie_seul"]'));
+function maj(){
+ const n=parseInt(nb.value,10)||1;
+ blocs.forEach(b=>{const k=parseInt(b.dataset.n,10),on=k<=n;b.hidden=!on;
+  [].forEach.call(b.querySelectorAll('input,select'),e=>{e.disabled=!on});
+  ['nom','prenom'].forEach(f=>{F.elements['e'+k+'_'+f].required=on});
+  [].forEach.call(F.querySelectorAll('[name="e'+k+'_sexe"]'),(e,i)=>{e.required=on&&i===0});
+  F.elements['e'+k+'_naissance'].required=on;
+  [].forEach.call(F.querySelectorAll('[name="e'+k+'_sortie"]'),(e,i)=>{e.required=on&&i===0})});
+ $('#note-commun').hidden=n<2;$('#lg1').textContent=n>=2?'Enfant n°1':"L'adhérent";
+ const ages=[age(nais.value)].concat(blocs.filter(b=>parseInt(b.dataset.n,10)<=n).map(b=>age(b.querySelector('.nais').value)));
+ const min=n>=2||ages.some(a=>a!==null&&a<18);
+ resp.hidden=!min;$('#case-mineur').hidden=!min;$('#sortie').hidden=!min;const ls=$('#sortie .lbl');if(ls)ls.textContent=(n>=2?'Enfant n°1 : e':'E')+'st-il autorisé à quitter seul le dojo à la fin du cours ? *';
+ ['resp_nom','resp_prenom','resp_tel','resp_email','resp_lien'].forEach(k=>{const e=F.elements[k];e.required=min;e.disabled=!min});
  [].forEach.call(F.querySelectorAll('[name="resp_civilite"]'),(e,i)=>{e.disabled=!min;e.required=min&&i===0});
- [].forEach.call(F.querySelectorAll('[name="sortie_seul"]'),(e,i)=>{e.disabled=!min;e.required=min&&i===0});
+ SORTIE1.forEach((e,i)=>{const on=min;e.disabled=!on;e.required=on&&i===0});
  F.elements.ok_mineur.required=min;F.elements.ok_mineur.disabled=!min;
- if(a!==null)qual.value=min?'Représentant légal':'Adhérent majeur'}
+ if(min)qual.value='Représentant légal';else if(ages[0]!==null)qual.value='Adhérent majeur'}
+nb.addEventListener('change',maj);blocs.forEach(b=>b.querySelector('.nais').addEventListener('change',maj));
 nais.addEventListener('change',maj);nais.addEventListener('input',maj);maj();
 $('#fait_le').value=new Date().toLocaleDateString('fr-FR');
 const cv=$('#sig'),cx=cv.getContext('2d');let dessin=false,trace=false;
@@ -60,9 +73,10 @@ F.addEventListener('submit',async ev=>{
 });
 function fin(o,ref){
  const L=[['Référence',ref],['Date et heure',o.horodatage],['Empreinte numérique (SHA-256)',F.elements.empreinte_sha256.value],['Version des conditions',VERSION],
- ['Adhérent',(o.nom+' '+o.prenom).toUpperCase()],['Sexe',o.sexe],['Date de naissance',o.naissance],['Adresse',o.adresse+', '+o.cp+' '+o.ville],['E-mail',o.email],['Téléphone',o.telephone],
+ [parseInt(o.nb_enfants||'1',10)>=2?'Enfant n°1':'Adhérent',(o.nom+' '+o.prenom).toUpperCase()],['Sexe',o.sexe],['Date de naissance',o.naissance],['Adresse',o.adresse+', '+o.cp+' '+o.ville],['E-mail',o.email],['Téléphone',o.telephone],
  ['Grade',o.grade||'—'],['N° de licence',o.licence||'—'],['Catégorie souhaitée',o.categorie||'—'],['Règlement prévu',o.reglement||'—'],["Code Pass'Sport",o.pass_sport||'—']];
  if(o.resp_nom)L.push(['Responsable légal',o.resp_civilite+' '+o.resp_nom+' '+o.resp_prenom+' ('+o.resp_lien+') – '+o.resp_tel+' – '+o.resp_email],['Sortie seul autorisée',o.sortie_seul||'—']);
+ if(parseInt(o.nb_enfants||'1',10)>=2)for(let k=2;k<=parseInt(o.nb_enfants,10);k++){if(o['e'+k+'_nom'])L.push(['Enfant n°'+k,(o['e'+k+'_nom']+' '+o['e'+k+'_prenom']).toUpperCase()+' – '+(o['e'+k+'_sexe']||'')+' – né(e) le '+(o['e'+k+'_naissance']||'').split('-').reverse().join('/')+' – grade : '+(o['e'+k+'_grade']||'—')+' – licence : '+(o['e'+k+'_licence']||'—')+' – catégorie : '+(o['e'+k+'_categorie']||'—')+" – Pass'Sport : "+(o['e'+k+'_pass_sport']||'—')+' – sortie seul : '+(o['e'+k+'_sortie']||'—')])}
  L.push(["Contact d'urgence n°1",o.u1_civilite+' '+o.u1_nom+' '+o.u1_prenom+' – '+o.u1_tel+' – '+o.u1_email]);
  if(o.u2_nom)L.push(["Contact d'urgence n°2",(o.u2_civilite||'')+' '+o.u2_nom+' '+(o.u2_prenom||'')+' – '+(o.u2_tel||'')]);
  L.push(["Droit à l'image",o.image==='Autorise'?'Autorisé':'Non autorisé'],['Conditions acceptées','Oui (articles 1 à 13 et règlement intérieur)'],['Fait à / le',o.fait_a+', le '+o.fait_le],['Signataire',o.signataire+' – '+o.qualite]);

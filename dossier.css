@@ -33,3 +33,6 @@
 #recap img{max-width:320px;border:1px solid var(--ligne);border-radius:10px}
 @media(max-width:700px){.g2{grid-template-columns:1fr}.bloc{padding:20px 16px}}
 @media print{header,footer,.skip,.hero,.avis,#dossier,.ok{display:none!important}main,section,.wrap{padding:0!important;margin:0!important;max-width:none!important}#recap{border:0;padding:0}}
+.note{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:14px;background:#EEF3FF;color:var(--nuit);font-size:.93rem}
+.bloc.enfant{border-left:6px solid var(--bleu)}
+.num{flex:none}
