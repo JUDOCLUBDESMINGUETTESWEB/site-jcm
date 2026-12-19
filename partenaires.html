@@ -4,16 +4,26 @@
 <meta property="og:title" content="Partenaires – Judo Club des Minguettes"><meta property="og:type" content="website">
 
 
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css"><style>.grille.trois{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.grille.trois .carte h3{margin:0 0 10px}.mini{font-size:.86rem;color:var(--gris)}#part-form{max-width:680px}#part-form>div{display:grid;gap:6px}.confirm{max-width:680px;background:#fff;border:1px solid var(--ligne);border-radius:var(--r);padding:28px;box-shadow:0 6px 24px rgba(14,21,37,.05)}.erreur{color:#B00020;font-weight:600;margin:0}</style>
 </head><body><a class="skip" href="#contenu">Aller au contenu</a><header id="top"></header><main id="contenu">
 <div class="hero petit"><div class="wrap"><div><p class="surtitre">Accueil / Partenaires</p><h1>Nos partenaires</h1><p>Ils soutiennent le club. Rejoignez-les et associez votre image au JCM.</p></div></div></div><div class="ceintures" aria-hidden="true"></div>
-<section><div class="wrap"><h2>Partenaires institutionnels</h2><div class="grille" data-partenaires="institution"></div></div></section><section class="alt"><div class="wrap"><h2>Partenaires privés</h2><div class="grille" data-partenaires="entreprise"></div></div></section><section><div class="wrap"><h2>Devenir partenaire du JCM</h2>
-<form name="partenaire" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html"><input type="hidden" name="form-name" value="partenaire"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
-<div><label for="nom">Nom et prénom</label><input id="nom" name="nom"  required></div>
-<div><label for="entreprise">Entreprise</label><input id="entreprise" name="entreprise"  required></div>
-<div><label for="email">E-mail</label><input id="email" name="email" type=\"email\" required></div>
-<div><label for="tel">Téléphone</label><input id="tel" name="tel" type=\"tel\" required></div>
-<div><label for="message">Votre message</label><textarea id="message" name="message" rows="5" required></textarea></div>
-<p style="font-size:.9rem;color:var(--gris);margin:0">Vos données servent uniquement à traiter votre demande.</p><button class="btn sombre plein" type="submit">Envoyer ma demande</button></form>
+<section><div class="wrap"><h2>Partenaires institutionnels</h2><div class="grille" data-partenaires="institution"></div></div></section><section class="alt"><div class="wrap"><h2>Partenaires privés</h2><div class="grille" data-partenaires="entreprise"></div></div></section><section class="alt" id="pourquoi"><div class="wrap"><p class="eyebrow">Pourquoi soutenir le JCM</p><h2>Un investissement utile, visible et défiscalisé</h2>
+<div class="grille trois">
+<article class="carte"><div class="ico">💶</div><h3>Optimisez vos impôts</h3><p>Déduisez jusqu'à <b>66&nbsp;%</b> du montant investi dans le club lors de votre déclaration fiscale.</p><p class="mini">Réduction d'impôt dans les limites fixées par la loi ; taux et plafonds variables selon que vous êtes un particulier ou une entreprise.</p></article>
+<article class="carte"><div class="ico">🤝</div><h3>Investissez dans la jeunesse d'un quartier QPV</h3><p>Soutenez un club d'intérêt général, implanté en quartier prioritaire de la politique de la ville, qui favorise l'insertion et l'inclusion sociale.</p></article>
+<article class="carte"><div class="ico">🏆</div><h3>Faites rayonner votre image</h3><p>Associez votre nom aux podiums, jusqu'au plus haut niveau : les championnats de France de judo.</p></article>
+</div></div></section>
+<section><div class="wrap"><h2>Devenir partenaire du JCM</h2>
+<div id="part-ok" class="confirm" hidden><div class="ico">✅</div><h3>Formulaire bien envoyé</h3><p>Votre référence : <b id="part-ref"></b></p><p>Notre équipe vous recontactera sous 5 jours ouvrés.</p><p><a class="btn sombre plein" href="/">Retour au site</a></p></div>
+<form id="part-form" name="partenaire" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/partenaires.html"><input type="hidden" name="form-name" value="partenaire"><input type="hidden" name="reference" id="part-reference"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+<div><label for="profil">Je suis *</label><select id="profil" name="profil" required><option value="">— Choisir —</option><option value="Une entreprise">Une entreprise</option><option value="Un organisme">Un organisme</option><option value="Un particulier">Un particulier</option></select></div>
+<div><label for="interet">Je suis intéressé par *</label><select id="interet" name="interet" required><option value="">— Choisir —</option><option>Du mécénat</option><option>Du sponsoring</option><option>Un don</option><option>Subventionner</option></select></div>
+<div><label for="nom_raison" id="lbl-nom">Raison sociale ou nom et prénom *</label><input id="nom_raison" name="nom_raison" required autocomplete="organization"></div>
+<div class="pro" hidden><label for="siret">SIRET ou SIREN *</label><input id="siret" name="siret" inputmode="numeric" placeholder="9 ou 14 chiffres" disabled></div>
+<div class="pro" hidden><label for="contact_nom">Nom et prénom de la personne en charge *</label><input id="contact_nom" name="contact_nom" disabled autocomplete="name"></div>
+<div><label for="tel">Numéro de téléphone *</label><input id="tel" name="tel" type="tel" required autocomplete="tel"></div>
+<div><label for="email">Adresse e-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+<div><label for="message">Message *</label><textarea id="message" name="message" rows="5" required></textarea></div>
+<p class="mini">Vos données servent uniquement à traiter votre demande.</p><p id="part-err" class="erreur" role="alert" hidden></p><button class="btn sombre plein" type="submit">Envoyer ma demande</button></form>
 </div></section>
-</main><footer id="bas"></footer><script src="/app.js"></script></body></html>
+</main><footer id="bas"></footer><script src="/app.js"></script><script src="/partenaires.js"></script></body></html>
