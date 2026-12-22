@@ -7,12 +7,12 @@
 <div class="hero petit"><div class="wrap"><div><p class="surtitre">Accueil / Inscription / Dossier en ligne</p><h1>Dossier d'inscription en ligne</h1><p>Remplissez, signez, c'est fait. Environ 5 minutes. Les champs marqués <b>*</b> sont obligatoires, les autres sont facultatifs.</p></div></div></div>
 
 <section><div class="wrap" style="display:block">
-<div class="avis"><b>À prévoir en plus :</b> le <b>certificat médical</b> de non contre-indication à la pratique du judo en compétition et le <b>règlement</b> de l'adhésion, à remettre au dojo (ils ne sont pas envoyés par ce formulaire).</div>
+<div class="avis"><b>À prévoir en plus :</b> le <b>certificat médical</b> de non contre-indication à la pratique du judo en compétition (à joindre en PDF dans ce formulaire, ou à remettre au dojo) et le <b>règlement</b> de l'adhésion, à remettre au dojo.</div>
 
 <form id="dossier" name="dossier-inscription" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="dossier-inscription">
 <p class="cache"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<input type="hidden" name="reference"><input type="hidden" name="horodatage"><input type="hidden" name="empreinte_sha256"><input type="hidden" name="version_conditions"><input type="hidden" name="agent_utilisateur"><input type="hidden" name="signature_png">
+<input type="hidden" name="reference"><input type="hidden" name="horodatage"><input type="hidden" name="empreinte_sha256"><input type="hidden" name="version_conditions"><input type="hidden" name="agent_utilisateur"><input type="hidden" name="signature_png"><input type="hidden" name="cert_1_nom"><input type="hidden" name="cert_1_sha256"><input type="hidden" name="cert_2_nom"><input type="hidden" name="cert_2_sha256"><input type="hidden" name="cert_3_nom"><input type="hidden" name="cert_3_sha256"><input type="hidden" name="cert_4_nom"><input type="hidden" name="cert_4_sha256"><input type="hidden" name="cert_5_nom"><input type="hidden" name="cert_5_sha256"><input type="hidden" name="envoi_pdf">
 
 <fieldset class="bloc"><legend><span class="num">1</span> <span id="lg1">L'adhérent</span></legend>
 <div class="g2">
@@ -30,6 +30,9 @@
 <label>Numéro de téléphone <span id="tel-ast">*</span><small id="tel-aide"> obligatoire pour un adhérent majeur</small><input type="tel" name="telephone" autocomplete="tel"></label>
 <label>Grade de judo (couleur de ceinture) <em class="fac">facultatif</em><select name="grade"><option value="">—</option><option>Blanche</option><option>Blanche-jaune</option><option>Jaune</option><option>Jaune-orange</option><option>Orange</option><option>Orange-verte</option><option>Verte</option><option>Bleue</option><option>Marron</option><option>Noire</option><option>Pas encore / Débutant</option></select></label>
 <label>N° de licence judo <em class="fac">facultatif</em> <small>si déjà pratiqué les saisons passées</small><input name="licence"></label>
+<label>Date d'obtention de la ceinture <em class="fac">facultatif</em><input type="date" name="ceinture_date"></label>
+<label>Porteur d'un handicap ? <em class="fac">facultatif</em><select name="handicap"><option value="">—</option><option>Non</option><option>Oui</option></select></label>
+<label class="l2 fichier">Certificat médical (PDF) <em class="fac">facultatif</em> <small>de moins d'un an, indiquant l'absence de contre-indication à la pratique du judo en compétition. PDF de 1,2 Mo maximum. Vous pouvez aussi le remettre au dojo.</small><input type="file" accept="application/pdf,.pdf" class="cert" data-n="1"><span class="cert-etat" id="cert-etat-1"></span></label>
 </div></fieldset>
 
 <fieldset class="bloc"><legend><span class="num">2</span> Votre cours <em class="fac">facultatif</em></legend>
@@ -48,6 +51,9 @@
 <label>Date de naissance *<input type="date" name="e2_naissance" class="nais"></label>
 <label>Grade de judo (ceinture) <em class="fac">facultatif</em><select name="e2_grade"><option value="">—</option><option>Blanche</option><option>Blanche-jaune</option><option>Jaune</option><option>Jaune-orange</option><option>Orange</option><option>Orange-verte</option><option>Verte</option><option>Bleue</option><option>Marron</option><option>Noire</option><option>Pas encore / Débutant</option></select></label>
 <label>N° de licence judo <em class="fac">facultatif</em><input name="e2_licence"></label>
+<label>Date d'obtention de la ceinture <em class="fac">facultatif</em><input type="date" name="e2_ceinture_date"></label>
+<label>Porteur d'un handicap ? <em class="fac">facultatif</em><select name="e2_handicap"><option value="">—</option><option>Non</option><option>Oui</option></select></label>
+<label class="l2 fichier">Certificat médical (PDF) <em class="fac">facultatif</em> <small>de moins d'un an, indiquant l'absence de contre-indication à la pratique du judo en compétition. PDF de 1,2 Mo maximum. Vous pouvez aussi le remettre au dojo.</small><input type="file" accept="application/pdf,.pdf" class="cert" data-n="2"><span class="cert-etat" id="cert-etat-2"></span></label>
 <label>Catégorie souhaitée <em class="fac">facultatif</em><select name="e2_categorie" class="cat"><option value="">À définir avec le club</option></select></label>
 <div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant vide">Choisissez une catégorie</div></div>
 <label>Code Pass'Sport <em class="fac">facultatif</em><input name="e2_pass_sport"></label>
@@ -61,6 +67,9 @@
 <label>Date de naissance *<input type="date" name="e3_naissance" class="nais"></label>
 <label>Grade de judo (ceinture) <em class="fac">facultatif</em><select name="e3_grade"><option value="">—</option><option>Blanche</option><option>Blanche-jaune</option><option>Jaune</option><option>Jaune-orange</option><option>Orange</option><option>Orange-verte</option><option>Verte</option><option>Bleue</option><option>Marron</option><option>Noire</option><option>Pas encore / Débutant</option></select></label>
 <label>N° de licence judo <em class="fac">facultatif</em><input name="e3_licence"></label>
+<label>Date d'obtention de la ceinture <em class="fac">facultatif</em><input type="date" name="e3_ceinture_date"></label>
+<label>Porteur d'un handicap ? <em class="fac">facultatif</em><select name="e3_handicap"><option value="">—</option><option>Non</option><option>Oui</option></select></label>
+<label class="l2 fichier">Certificat médical (PDF) <em class="fac">facultatif</em> <small>de moins d'un an, indiquant l'absence de contre-indication à la pratique du judo en compétition. PDF de 1,2 Mo maximum. Vous pouvez aussi le remettre au dojo.</small><input type="file" accept="application/pdf,.pdf" class="cert" data-n="3"><span class="cert-etat" id="cert-etat-3"></span></label>
 <label>Catégorie souhaitée <em class="fac">facultatif</em><select name="e3_categorie" class="cat"><option value="">À définir avec le club</option></select></label>
 <div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant vide">Choisissez une catégorie</div></div>
 <label>Code Pass'Sport <em class="fac">facultatif</em><input name="e3_pass_sport"></label>
@@ -74,6 +83,9 @@
 <label>Date de naissance *<input type="date" name="e4_naissance" class="nais"></label>
 <label>Grade de judo (ceinture) <em class="fac">facultatif</em><select name="e4_grade"><option value="">—</option><option>Blanche</option><option>Blanche-jaune</option><option>Jaune</option><option>Jaune-orange</option><option>Orange</option><option>Orange-verte</option><option>Verte</option><option>Bleue</option><option>Marron</option><option>Noire</option><option>Pas encore / Débutant</option></select></label>
 <label>N° de licence judo <em class="fac">facultatif</em><input name="e4_licence"></label>
+<label>Date d'obtention de la ceinture <em class="fac">facultatif</em><input type="date" name="e4_ceinture_date"></label>
+<label>Porteur d'un handicap ? <em class="fac">facultatif</em><select name="e4_handicap"><option value="">—</option><option>Non</option><option>Oui</option></select></label>
+<label class="l2 fichier">Certificat médical (PDF) <em class="fac">facultatif</em> <small>de moins d'un an, indiquant l'absence de contre-indication à la pratique du judo en compétition. PDF de 1,2 Mo maximum. Vous pouvez aussi le remettre au dojo.</small><input type="file" accept="application/pdf,.pdf" class="cert" data-n="4"><span class="cert-etat" id="cert-etat-4"></span></label>
 <label>Catégorie souhaitée <em class="fac">facultatif</em><select name="e4_categorie" class="cat"><option value="">À définir avec le club</option></select></label>
 <div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant vide">Choisissez une catégorie</div></div>
 <label>Code Pass'Sport <em class="fac">facultatif</em><input name="e4_pass_sport"></label>
@@ -87,11 +99,23 @@
 <label>Date de naissance *<input type="date" name="e5_naissance" class="nais"></label>
 <label>Grade de judo (ceinture) <em class="fac">facultatif</em><select name="e5_grade"><option value="">—</option><option>Blanche</option><option>Blanche-jaune</option><option>Jaune</option><option>Jaune-orange</option><option>Orange</option><option>Orange-verte</option><option>Verte</option><option>Bleue</option><option>Marron</option><option>Noire</option><option>Pas encore / Débutant</option></select></label>
 <label>N° de licence judo <em class="fac">facultatif</em><input name="e5_licence"></label>
+<label>Date d'obtention de la ceinture <em class="fac">facultatif</em><input type="date" name="e5_ceinture_date"></label>
+<label>Porteur d'un handicap ? <em class="fac">facultatif</em><select name="e5_handicap"><option value="">—</option><option>Non</option><option>Oui</option></select></label>
+<label class="l2 fichier">Certificat médical (PDF) <em class="fac">facultatif</em> <small>de moins d'un an, indiquant l'absence de contre-indication à la pratique du judo en compétition. PDF de 1,2 Mo maximum. Vous pouvez aussi le remettre au dojo.</small><input type="file" accept="application/pdf,.pdf" class="cert" data-n="5"><span class="cert-etat" id="cert-etat-5"></span></label>
 <label>Catégorie souhaitée <em class="fac">facultatif</em><select name="e5_categorie" class="cat"><option value="">À définir avec le club</option></select></label>
 <div class="champ"><span class="lbl">Adhésion annuelle</span><div class="montant vide">Choisissez une catégorie</div></div>
 <label>Code Pass'Sport <em class="fac">facultatif</em><input name="e5_pass_sport"></label>
 <div class="champ sortie-e" hidden><span class="lbl">Cet adhérent mineur est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="e5_sortie" value="Oui"> Oui</label><label><input type="radio" name="e5_sortie" value="Non"> Non, un adulte vient le chercher</label></div></div>
 </div></fieldset>
+<fieldset class="bloc"><legend><span class="num">+</span> Licence fédérale FFJDA <em class="fac">pré-remplie par le club</em></legend>
+<div class="g2">
+<p class="note l2">Votre licence est établie par le club à partir de ce dossier : la fiche officielle FFJDA est <b>pré-remplie automatiquement</b> pour chaque adhérent. Il vous suffit de vérifier les choix ci-dessous.</p>
+<div class="champ l2"><span class="lbl">Assurance Accidents Corporels FFJDA (2,20 € TTC par licence)</span><div class="radios col"><label><input type="radio" name="assurance_ac" value="Accepte" checked> J'accepte cette garantie et je reconnais avoir pris connaissance de la notice d'information (ffjudo.com/assurances).</label><label><input type="radio" name="assurance_ac" value="Refuse"> Je refuse cette garantie non obligatoire et je reconnais avoir été informé(e) des risques encourus.</label></div></div>
+<div class="champ l2"><span class="lbl">Bénéficiaire en cas de décès durant la période d'indemnisation</span><div class="radios col"><label><input type="radio" name="beneficiaire" value="Parents" checked> Mes parents (adhérent mineur) ; à défaut, mon conjoint, etc. selon l'ordre prévu par la fiche FFJDA</label><label><input type="radio" name="beneficiaire" value="Autres"> Autres bénéficiaires</label></div>
+<label class="l2" style="margin-top:8px">Si autres bénéficiaires : noms, prénoms, dates de naissance<input name="beneficiaire_autres"></label></div>
+<div class="champ l2"><span class="lbl">Je souhaite recevoir des offres commerciales des partenaires de la FFJDA <small>(vos données ne leur sont pas transmises)</small></span><div class="radios"><label><input type="radio" name="offres_ffjda" value="Non" checked> Non</label><label><input type="radio" name="offres_ffjda" value="Oui"> Oui</label></div></div>
+</div></fieldset>
+
 <fieldset class="bloc" id="bloc-resp" hidden><legend><span class="num">3</span> Responsable légal <small>(adhérent mineur, commun à tous les mineurs inscrits)</small></legend>
 <div class="g2">
 <div class="champ"><span class="lbl">Civilité *</span><div class="radios"><label><input type="radio" name="resp_civilite" value="Madame"> Madame</label><label><input type="radio" name="resp_civilite" value="Monsieur"> Monsieur</label></div></div>
@@ -128,7 +152,7 @@
 <h3>Article 3 – Absence de remboursement</h3>
 <p>Conformément au règlement intérieur, aucun remboursement, total ou partiel, ne peut être effectué après le règlement de l'adhésion, notamment en cas d'arrêt de la pratique, d'absences, ou d'exclusion. À titre exceptionnel, le bureau du club peut examiner une demande écrite et justifiée (déménagement hors de l'agglomération, incapacité médicale durable et certifiée à pratiquer, fermeture du club). Toute décision est prise par le bureau, au prorata de la période restante, déduction faite des sommes déjà reversées à des tiers (licence fédérale, assurance).</p>
 <h3>Article 4 – Certificat médical</h3>
-<p>En déposant ce dossier, il est obligatoire de fournir un certificat médical de non contre-indication à la pratique du judo en compétition, conformément aux articles L231-2 et D231-1 du Code du sport. À défaut, le dossier est considéré comme incomplet et peut être refusé, et l'accès aux cours peut être suspendu. L'adhérent s'engage à signaler sans délai au club toute contre-indication ou évolution de son état de santé incompatible avec la pratique.</p>
+<p>En déposant ce dossier, il est obligatoire de fournir un certificat médical de non contre-indication à la pratique du judo en compétition, conformément aux articles L231-2 et D231-1 du Code du sport. À défaut, le dossier est considéré comme incomplet et peut être refusé, et l'accès aux cours peut être suspendu. Le certificat peut être joint en PDF à ce formulaire pour chaque adhérent ou remis au dojo. L'adhérent s'engage à signaler sans délai au club toute contre-indication ou évolution de son état de santé incompatible avec la pratique.</p>
 <h3>Article 5 – Mesures d'urgence</h3>
 <p>En signant ce dossier, vous autorisez expressément le club à prendre toute mesure d'urgence, dans le respect des dispositions légales en vigueur, en cas d'accident ou de blessure survenant lors des entraînements, compétitions ou stages : appel des services de secours, premiers soins, transport vers l'établissement de santé le plus proche et soins urgents jugés nécessaires par un médecin. Le club informe dans les meilleurs délais les contacts d'urgence indiqués. Le représentant légal d'un mineur est joint en priorité pour toute décision qui ne relève pas de l'urgence.</p>
 <h3>Article 6 – Assurance</h3>
@@ -142,7 +166,7 @@
 <h3>Article 10 – Droit à l'image</h3>
 <p>Le club peut réaliser des photographies ou vidéos lors des activités, compétitions, stages ou événements, et les utiliser sur ses supports de communication (site internet, réseaux sociaux, affiches, presse), sans contrepartie financière, pour la durée de l'adhésion et dans les archives du club. Le choix est exprimé ci-dessous. Il peut être modifié ou retiré à tout moment par écrit à <span data-mail>le club (voir page Contact)</span>, avec effet pour l'avenir : le club retire les images des supports numériques qu'il contrôle dans un délai raisonnable, sans pouvoir récupérer les supports imprimés déjà diffusés.</p>
 <h3>Article 11 – Données personnelles (RGPD)</h3>
-<p>Responsable du traitement : Judo Club des Minguettes, 1 Avenue Jean Cagne, 69200 Vénissieux, <span data-mail>le club (voir page Contact)</span>. Finalités : gestion de l'adhésion et de la licence FFJDA, sécurité des adhérents (contacts d'urgence), gestion comptable, information des adhérents, et communication (image, uniquement avec votre accord). Bases légales : exécution du contrat d'adhésion, obligations légales, intérêt légitime de gestion de l'association, consentement pour l'image. Destinataires : membres habilités du bureau et enseignants, la FFJDA et ses structures (ligue, comité) pour la licence, l'assureur, et l'hébergeur technique du site et du formulaire (Netlify). Conservation : le temps de la saison, puis 3 ans au plus pour le dossier d'adhésion ; 10 ans pour les pièces comptables. Aucun certificat médical ni numéro de sécurité sociale n'est collecté par ce formulaire. Droits : accès, rectification, effacement, limitation, opposition, portabilité et retrait du consentement, par écrit à <span data-mail>le club (voir page Contact)</span> ; réclamation possible auprès de la CNIL (www.cnil.fr).</p>
+<p>Responsable du traitement : Judo Club des Minguettes, 1 Avenue Jean Cagne, 69200 Vénissieux, <span data-mail>le club (voir page Contact)</span>. Finalités : gestion de l'adhésion et de la licence FFJDA, sécurité des adhérents (contacts d'urgence), gestion comptable, information des adhérents, et communication (image, uniquement avec votre accord). Bases légales : exécution du contrat d'adhésion, obligations légales, intérêt légitime de gestion de l'association, consentement pour l'image. Destinataires : membres habilités du bureau et enseignants, la FFJDA et ses structures (ligue, comité) pour la licence, l'assureur, et l'hébergeur technique du site et du formulaire (Netlify). Conservation : le temps de la saison, puis 3 ans au plus pour le dossier d'adhésion ; 10 ans pour les pièces comptables. Aucun numéro de sécurité sociale n'est collecté. Le certificat médical, s'il est joint à ce formulaire, est une donnée de santé traitée avec le consentement exprès de l'adhérent, uniquement pour vérifier l'aptitude à la pratique ; il n'est accessible qu'aux dirigeants habilités du club, n'est pas transmis à des tiers et n'est conservé que le temps nécessaire à cette vérification. Les informations du dossier servent aussi à pré-remplir la fiche de licence FFJDA. Droits : accès, rectification, effacement, limitation, opposition, portabilité et retrait du consentement, par écrit à <span data-mail>le club (voir page Contact)</span> ; réclamation possible auprès de la CNIL (www.cnil.fr).</p>
 <h3>Article 12 – Signature électronique et preuve</h3>
 <p>En cochant les cases, en saisissant son nom et en dessinant sa signature, le signataire exprime son consentement à l'ensemble du dossier. Cette signature électronique, associée à l'identité déclarée, au numéro de référence, à la date et l'heure et à l'empreinte numérique (SHA-256) du dossier, conservés par le club, vaut signature au sens des articles 1366 et 1367 du Code civil et du règlement européen eIDAS (UE n° 910/2014). Le signataire et le club conviennent que ces éléments sont admis comme preuve de l'accord, sauf preuve contraire (article 1368 du Code civil). Le signataire déclare être l'adhérent majeur ou le représentant légal de l'adhérent mineur, et atteste l'exactitude des informations fournies.</p>
 <h3>Article 13 – Règlement amiable et droit applicable</h3>
@@ -152,7 +176,8 @@
 <label class="case"><input type="checkbox" name="ok_conditions" value="oui" required> <span>J'ai lu et j'accepte les conditions d'adhésion ci-dessus et <b>le règlement intérieur du club</b>. *</span></label>
 <label class="case"><input type="checkbox" name="ok_urgence" value="oui" required> <span>J'autorise le club à prendre les mesures d'urgence décrites à l'article 5. *</span></label>
 <label class="case"><input type="checkbox" name="ok_assurance" value="oui" required> <span>J'ai été informé(e) de l'intérêt de souscrire une assurance individuelle accident (article 6). *</span></label>
-<label class="case"><input type="checkbox" name="ok_certificat" value="oui" required> <span>Je m'engage à remettre au club le certificat médical et le règlement de l'adhésion pour valider mon dossier. *</span></label>
+<label class="case"><input type="checkbox" name="ok_certificat" value="oui" required> <span>Je m'engage à fournir au club un certificat médical (joint à ce dossier en PDF ou remis au dojo) et à régler l'adhésion pour valider mon dossier. *</span></label>
+<label class="case" id="case-sante" hidden><input type="checkbox" name="ok_sante" value="oui"> <span>Je consens expressément à la transmission au club du ou des certificats médicaux joints à ce dossier (donnée de santé), uniquement pour vérifier l'aptitude à la pratique (article 11). *</span></label>
 <label class="case" id="case-mineur" hidden><input type="checkbox" name="ok_mineur" value="oui"> <span>Je reconnais avoir pris connaissance des règles de responsabilité applicables aux mineurs (article 7), pour chacun des adhérents mineurs inscrits. *</span></label>
 </div>
 <div class="champ" id="sortie" hidden><span class="lbl">L'adhérent mineur est-il autorisé à quitter seul le dojo à la fin du cours ? *</span><div class="radios"><label><input type="radio" name="sortie_seul" value="Oui"> Oui</label><label><input type="radio" name="sortie_seul" value="Non"> Non, un adulte vient le chercher</label></div></div>
@@ -177,10 +202,12 @@
 </fieldset>
 </form>
 
+<div id="verif" hidden><div class="ok"><h2>Vérifiez votre dossier avant l'envoi</h2><p>Relisez les informations ci-dessous. Si tout est correct, cliquez sur <b>Confirmer et envoyer</b> : votre dossier sera signé et transmis au club avec, pour chaque adhérent, sa fiche de licence FFJDA pré-remplie et son certificat médical s'il est joint.</p><div id="verif-liste"></div><p id="erreur2" class="erreur" role="alert" hidden></p><div class="btns"><button class="btn sombre plein" type="button" id="confirmer">Confirmer et envoyer mon dossier</button><button class="btn sombre" type="button" id="modifier">Modifier</button></div></div></div>
+
 <div id="confirmation" hidden>
 <div class="ok"><div class="ico">✅</div><h2>Dossier envoyé et signé</h2>
 <p>Merci ! Votre dossier est enregistré sous la référence <b id="ref-aff"></b>. Conservez-la.</p>
-<p><b>Dernière étape :</b> remettez au dojo le <b>certificat médical</b> et le <b>règlement</b> de l'adhésion. Enregistrez dès maintenant une copie de votre dossier signé :</p>
+<p><b>Dernière étape :</b> remettez au dojo le <b>règlement</b> de l'adhésion (et le <b>certificat médical</b> s'il n'a pas été joint). Enregistrez dès maintenant une copie de votre dossier signé :</p>
 <div class="btns"><button class="btn sombre plein" type="button" id="imprimer">Enregistrer / imprimer mon dossier (PDF)</button><a class="btn sombre" href="/inscription.html">Retour à l'inscription</a></div></div>
 <div id="recap"></div>
 </div>

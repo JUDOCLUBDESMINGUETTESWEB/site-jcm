@@ -36,3 +36,8 @@
 .note{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:14px;background:#EEF3FF;color:var(--nuit);font-size:.93rem}
 .bloc.enfant{border-left:6px solid var(--bleu)}
 .num{flex:none}
+.fichier input[type=file]{padding:10px;border:2px dashed var(--ligne);border-radius:14px;background:#F7FAFF;width:100%}
+.cert-etat{display:block;margin-top:6px;font-size:.9rem;font-weight:600}
+.cert-etat.ko{color:#B00020}.cert-etat.ok{color:#14733A}
+#verif .ok{max-width:920px;margin:0 auto}#verif-liste table{width:100%;border-collapse:collapse;margin:14px 0}#verif-liste td{border-bottom:1px solid var(--ligne);padding:8px 10px;vertical-align:top}#verif-liste td:first-child{width:34%;font-weight:700;color:var(--bleu)}
+#verif h3{margin:18px 0 4px;color:var(--bleu)}

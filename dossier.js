@@ -1,7 +1,7 @@
 (()=>{
 const F=document.getElementById('dossier');if(!F)return;
 const $=s=>F.querySelector(s),V=n=>(F.elements[n]||{}).value||'';
-const VERSION='CG-2026-12-v2';let MAIL='le club';
+const VERSION='CG-2026-12-v3';let MAIL='le club';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sels=[].slice.call(F.querySelectorAll('select.cat'));let CAT={};
 const montDe=sl=>{const g=sl.closest('.g2');return g&&g.querySelector('.montant')};
@@ -52,13 +52,50 @@ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(
 async function sha(t){if(!(window.crypto&&crypto.subtle))return 'indisponible';return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))}
 const err=m=>{const e=$('#erreur');e.textContent=m;e.hidden=!m;if(m&&e.scrollIntoView)e.scrollIntoView({block:'center',behavior:'smooth'})};
 F.addEventListener('invalid',e=>e.target.classList.add('touche'),true);
-F.addEventListener('submit',async ev=>{
+const MAXF=1200000,MAXT=3500000,G=id=>document.getElementById(id);
+const certs=()=>[].slice.call(F.querySelectorAll('input.cert')).filter(i=>!i.disabled&&i.files&&i.files[0]);
+function majCert(){
+ let any=false,tot=0;
+ [].forEach.call(F.querySelectorAll('input.cert'),i=>{const st=G('cert-etat-'+i.dataset.n);st.textContent='';st.className='cert-etat';i.setCustomValidity('');
+  const f=!i.disabled&&i.files&&i.files[0];if(!f)return;any=true;
+  if(!(f.type==='application/pdf'||/\.pdf$/i.test(f.name))){st.textContent='Format refusé : seuls les fichiers PDF sont acceptés.';st.className='cert-etat ko';i.setCustomValidity('PDF uniquement');return}
+  if(f.size>MAXF){st.textContent='Fichier trop lourd ('+(f.size/1e6).toFixed(1).replace('.',',')+' Mo) : maximum 1,2 Mo. Réduisez-le ou remettez-le au dojo.';st.className='cert-etat ko';i.setCustomValidity('trop lourd');return}
+  tot+=f.size;st.textContent='✔ '+f.name+' ('+(f.size/1e6).toFixed(2).replace('.',',')+' Mo)';st.className='cert-etat ok'});
+ G('case-sante').hidden=!any;F.elements.ok_sante.required=any;F.elements.ok_sante.disabled=!any;
+ return tot}
+[].forEach.call(F.querySelectorAll('input.cert'),i=>i.addEventListener('change',majCert));nb.addEventListener('change',majCert);majCert();
+const b64=buf=>{let s='',u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const shaBuf=async buf=>(window.crypto&&crypto.subtle)?hex(await crypto.subtle.digest('SHA-256',buf)):'indisponible';
+const fr=d=>(d||'').split('-').reverse().join('/');
+function detail(o,cn){
+ const n=parseInt(o.nb_enfants||'1',10),L=[];
+ for(let k=1;k<=n;k++){const p=k===1?'':'e'+k+'_',g=x=>o[p+x]||'';if(k>1&&!g('nom'))continue;
+  L.push([n>=2?'Adhérent n°'+k:'Adhérent',(g('nom')+' '+g('prenom')).toUpperCase()+' – '+g('sexe')+' – né(e) le '+fr(g('naissance'))+' – grade : '+(g('grade')||'—')+(g('ceinture_date')?' (depuis le '+fr(g('ceinture_date'))+')':'')+' – licence : '+(g('licence')||'—')+' – catégorie : '+(g('categorie')||'—')+" – Pass'Sport : "+(g('pass_sport')||'—')+(g('handicap')?' – handicap : '+g('handicap'):'')+(k===1?(o.resp_nom||!o.sortie_seul?'':''):'')+((p==='')?(o.sortie_seul?' – sortie seul : '+o.sortie_seul:''):(g('sortie')?' – sortie seul : '+g('sortie'):''))]);
+  const c=cn&&cn[k]||o['cert_'+k+'_nom'];L.push(['Certificat médical'+(n>=2?' n°'+k:''),c?'Joint au dossier : '+c:'À remettre au dojo'])}
+ L.push(['Adresse (commune)',o.adresse+', '+o.cp+' '+o.ville],['E-mail',o.email],['Téléphone',o.telephone||'—'],['Règlement prévu',o.reglement||'—']);
+ if(o.resp_nom)L.push(['Responsable légal',(o.resp_civilite||'')+' '+o.resp_nom+' '+o.resp_prenom+' ('+o.resp_lien+') – '+o.resp_tel+' – '+o.resp_email]);
+ L.push(["Contact d'urgence n°1",o.u1_civilite+' '+o.u1_nom+' '+o.u1_prenom+' – '+o.u1_tel+' – '+o.u1_email]);
+ if(o.u2_nom)L.push(["Contact d'urgence n°2",(o.u2_civilite||'')+' '+o.u2_nom+' '+(o.u2_prenom||'')+' – '+(o.u2_tel||'')]);
+ L.push(['Licence FFJDA','Assurance accidents corporels : '+(o.assurance_ac==='Refuse'?'refusée':'acceptée (2,20 € TTC)')+' – offres partenaires FFJDA : '+(o.offres_ffjda||'Non')],
+  ["Droit à l'image",o.image==='Autorise'?'Autorisé':'Non autorisé'],['Fait à / le',o.fait_a+', le '+o.fait_le],['Signataire',o.signataire+' – '+o.qualite]);
+ return L}
+const tab=L=>'<table>'+L.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>';
+F.addEventListener('submit',ev=>{
  ev.preventDefault();err('');
  if(F.elements['bot-field'].value)return;
- if(!F.checkValidity()){const p=F.querySelector(':invalid');p.scrollIntoView({block:'center',behavior:'smooth'});F.reportValidity();return err('Merci de compléter les champs obligatoires (*). Champ à corriger : '+((p.closest('label,.champ')||{}).innerText||'').split('\n')[0])}
+ majCert();
+ if(!F.checkValidity()){const p=F.querySelector(':invalid');p.scrollIntoView({block:'center',behavior:'smooth'});F.reportValidity();return err('Merci de compléter les champs obligatoires (*). Champ à corriger : '+(((p.closest('label,.champ')||{}).innerText||'').trim().split('\n')[0]||'une case obligatoire à cocher'))}
  if(V('email').trim().toLowerCase()!==$('#email2').value.trim().toLowerCase())return err('Les deux adresses e-mail ne sont pas identiques.');
  if(!trace)return err('Merci de dessiner votre signature dans le cadre prévu.');
- const btn=$('#envoyer');btn.disabled=true;
+ if(certs().reduce((a,i)=>a+i.files[0].size,0)>MAXT)return err('Les certificats joints dépassent 3,5 Mo au total. Remettez le plus volumineux au dojo.');
+ const o={};new FormData(F).forEach((v,k)=>{if(k!=='bot-field')o[k]=String(v)});
+ const cn={};certs().forEach(i=>{cn[i.dataset.n]=i.files[0].name});
+ G('verif-liste').innerHTML=tab(detail(o,cn))+'<h3>Votre signature</h3><img alt="Signature" src="'+cv.toDataURL('image/png')+'" style="max-width:320px;border:1px solid #ccd">';
+ G('erreur2').hidden=true;G('confirmer').disabled=false;F.hidden=true;document.querySelector('.avis').hidden=true;G('verif').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+});
+G('modifier').onclick=()=>{G('verif').hidden=true;F.hidden=false;document.querySelector('.avis').hidden=false;window.scrollTo({top:0,behavior:'smooth'})};
+G('confirmer').onclick=async()=>{
+ const bt=G('confirmer'),e2=G('erreur2');bt.disabled=true;e2.hidden=true;
  try{
   const now=new Date(),d=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
   const ref='JCM-'+d+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
@@ -67,27 +104,27 @@ F.addEventListener('submit',async ev=>{
   F.elements.version_conditions.value=VERSION;
   F.elements.agent_utilisateur.value=navigator.userAgent.slice(0,250);
   F.elements.signature_png.value=cv.toDataURL('image/png');
+  F.elements.envoi_pdf.value='depot';
+  const files=[];
+  for(let k=1;k<=5;k++){F.elements['cert_'+k+'_nom'].value='';F.elements['cert_'+k+'_sha256'].value=''}
+  for(const i of certs()){const f=i.files[0],buf=await f.arrayBuffer(),n=i.dataset.n;
+   F.elements['cert_'+n+'_nom'].value=f.name;F.elements['cert_'+n+'_sha256'].value=await shaBuf(buf);files.push({n:+n,name:f.name,b64:b64(buf)})}
   const fd=new FormData(F),o={};fd.forEach((v,k)=>{if(k!=='empreinte_sha256'&&k!=='bot-field')o[k]=String(v)});
-  const cg=document.getElementById('cg').innerText;
+  const cg=G('cg').innerText;
   F.elements.empreinte_sha256.value=await sha(JSON.stringify(o,Object.keys(o).sort())+'|'+await sha(cg));
-  const body=new URLSearchParams(new FormData(F)).toString();
-  const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
-  if(!r.ok)throw new Error('http '+r.status);
-  fin(o,ref);
- }catch(e){btn.disabled=false;err("L'envoi a échoué. Vérifiez votre connexion et réessayez. Si le problème continue, écrivez-nous : "+MAIL+".")}
-});
+  const champs={};new FormData(F).forEach((v,k)=>{champs[k]=String(v)});
+  const r1=await fetch('/.netlify/functions/depot-dossier',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:champs,files})});
+  if(!r1.ok)throw new Error('depot '+r1.status);
+  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(F)).toString()})}catch(_){}
+  G('verif').hidden=true;fin(o,ref);
+ }catch(e){bt.disabled=false;e2.textContent="L'envoi a échoué. Vérifiez votre connexion et réessayez (vos informations sont conservées). Si le problème continue, écrivez-nous : "+MAIL+".";e2.hidden=false}
+};
 function fin(o,ref){
- const L=[['Référence',ref],['Date et heure',o.horodatage],['Empreinte numérique (SHA-256)',F.elements.empreinte_sha256.value],['Version des conditions',VERSION],
- [parseInt(o.nb_enfants||'1',10)>=2?'Adhérent n°1':'Adhérent',(o.nom+' '+o.prenom).toUpperCase()],['Sexe',o.sexe],['Date de naissance',o.naissance],['Adresse',o.adresse+', '+o.cp+' '+o.ville],['E-mail',o.email],['Téléphone',o.telephone],
- ['Grade',o.grade||'—'],['N° de licence',o.licence||'—'],['Catégorie souhaitée',o.categorie||'—'],['Règlement prévu',o.reglement||'—'],["Code Pass'Sport",o.pass_sport||'—']];
- if(o.resp_nom)L.push(['Responsable légal',o.resp_civilite+' '+o.resp_nom+' '+o.resp_prenom+' ('+o.resp_lien+') – '+o.resp_tel+' – '+o.resp_email],['Sortie seul autorisée',o.sortie_seul||'—']);
- if(parseInt(o.nb_enfants||'1',10)>=2)for(let k=2;k<=parseInt(o.nb_enfants,10);k++){if(o['e'+k+'_nom'])L.push(['Adhérent n°'+k,(o['e'+k+'_nom']+' '+o['e'+k+'_prenom']).toUpperCase()+' – '+(o['e'+k+'_sexe']||'')+' – né(e) le '+(o['e'+k+'_naissance']||'').split('-').reverse().join('/')+' – grade : '+(o['e'+k+'_grade']||'—')+' – licence : '+(o['e'+k+'_licence']||'—')+' – catégorie : '+(o['e'+k+'_categorie']||'—')+" – Pass'Sport : "+(o['e'+k+'_pass_sport']||'—')+' – sortie seul : '+(o['e'+k+'_sortie']||'majeur')])}
- L.push(["Contact d'urgence n°1",o.u1_civilite+' '+o.u1_nom+' '+o.u1_prenom+' – '+o.u1_tel+' – '+o.u1_email]);
- if(o.u2_nom)L.push(["Contact d'urgence n°2",(o.u2_civilite||'')+' '+o.u2_nom+' '+(o.u2_prenom||'')+' – '+(o.u2_tel||'')]);
- L.push(["Droit à l'image",o.image==='Autorise'?'Autorisé':'Non autorisé'],['Conditions acceptées','Oui (articles 1 à 13 et règlement intérieur)'],['Fait à / le',o.fait_a+', le '+o.fait_le],['Signataire',o.signataire+' – '+o.qualite]);
- document.getElementById('recap').innerHTML='<h2>Dossier d\'inscription – Judo Club des Minguettes</h2><p>Signé électroniquement</p><table>'+L.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table><h3>Signature</h3><img alt="Signature" src="'+o.signature_png+'"><h3>Conditions acceptées</h3><div>'+document.getElementById('cg').innerHTML+'</div>';
- document.getElementById('ref-aff').textContent=ref;F.hidden=true;document.querySelector('.avis').hidden=true;
- document.getElementById('confirmation').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
- document.getElementById('imprimer').onclick=()=>window.print();
+ const L=[['Référence',ref],['Date et heure',o.horodatage],['Empreinte numérique (SHA-256)',F.elements.empreinte_sha256.value],['Version des conditions',VERSION]].concat(detail(o));
+ for(let k=1;k<=5;k++)if(o['cert_'+k+'_sha256'])L.push(['Empreinte du certificat'+(parseInt(o.nb_enfants||'1',10)>=2?' n°'+k:''),o['cert_'+k+'_sha256']]);
+ G('recap').innerHTML='<h2>Dossier d\'inscription – Judo Club des Minguettes</h2><p>Signé électroniquement</p>'+tab(L)+'<h3>Signature</h3><img alt="Signature" src="'+o.signature_png+'"><h3>Conditions acceptées</h3><div>'+G('cg').innerHTML+'</div>';
+ G('ref-aff').textContent=ref;F.hidden=true;document.querySelector('.avis').hidden=true;
+ G('confirmation').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+ G('imprimer').onclick=()=>window.print();
 }
 })();
