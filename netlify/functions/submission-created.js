@@ -259,6 +259,7 @@ exports.handler = async (event) => {
     const p = JSON.parse(event.body).payload;
     if (!p || (p.form_name !== 'dossier-inscription' && p.form_name !== 'partenaire')) return { statusCode: 200, body: 'ignore' };
     const d = p.data || {};
+    if (p.form_name === 'dossier-inscription' && d.envoi_pdf === 'depot') return { statusCode: 200, body: 'deja envoye par depot-dossier' };
     const cle = process.env.RESEND_API_KEY, club = process.env.MAIL_CLUB;
     if (!cle || !club) return { statusCode: 200, body: 'config manquante' };
     if (p.form_name === 'partenaire') {
