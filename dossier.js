@@ -76,7 +76,7 @@ function detail(o,cn){
  if(o.resp_nom)L.push(['Responsable légal',(o.resp_civilite||'')+' '+o.resp_nom+' '+o.resp_prenom+' ('+o.resp_lien+') – '+o.resp_tel+' – '+o.resp_email]);
  L.push(["Contact d'urgence n°1",o.u1_civilite+' '+o.u1_nom+' '+o.u1_prenom+' – '+o.u1_tel+' – '+o.u1_email]);
  if(o.u2_nom)L.push(["Contact d'urgence n°2",(o.u2_civilite||'')+' '+o.u2_nom+' '+(o.u2_prenom||'')+' – '+(o.u2_tel||'')]);
- L.push(['Licence FFJDA','Assurance accidents corporels : '+(o.assurance_ac==='Refuse'?'refusée':'acceptée (2,20 € TTC)')+' – offres partenaires FFJDA : '+(o.offres_ffjda||'Non')],
+ L.push(['Licence FFJDA','Assurance accidents corporels : comprise dans la licence – offres partenaires FFJDA : '+(o.offres_ffjda||'Non')],
   ["Droit à l'image",o.image==='Autorise'?'Autorisé':'Non autorisé'],['Fait à / le',o.fait_a+', le '+o.fait_le],['Signataire',o.signataire+' – '+o.qualite]);
  return L}
 const tab=L=>'<table>'+L.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>';
