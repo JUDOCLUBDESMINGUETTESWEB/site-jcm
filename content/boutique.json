@@ -1,51 +1,51 @@
 {
- "actif": true,
- "intro": "Les articles officiels du Judo Club des Minguettes, brodés à nos couleurs. Choisissez votre article et cliquez sur « Commander » : nous revenons vers vous pour les tailles et la suite.",
- "items": [
-  {
-   "nom": "Kimono 750 g",
-   "badge": "Compétition",
-   "prefixe": "À partir de",
-   "prix": "170 €",
-   "description": "Le kimono robuste aux couleurs du club, pour s'entraîner et combattre avec fierté.",
-   "atouts": [
-    "Tissage 750 g, résistant et durable",
-    "Logo du club brodé sur la poitrine",
-    "Bandes tricolores aux épaules"
-   ],
-   "image": "/boutique-kimono-750g.jpg",
-   "dispo": true,
-   "bouton": "Commander"
-  },
-  {
-   "nom": "Patchs logo brodés",
-   "badge": "Brodé",
-   "prefixe": "À partir de",
-   "prix": "10 €",
-   "description": "Le logo du club en patch brodé, à coudre sur votre kimono ou votre sac.",
-   "atouts": [
-    "Broderie haute définition",
-    "Fond blanc, contour propre",
-    "Aux couleurs officielles du club"
-   ],
-   "image": "/boutique-patchs-brodes.jpg",
-   "dispo": true,
-   "bouton": "Commander"
-  },
-  {
-   "nom": "Survêtement logo brodé",
-   "badge": "Équipe",
-   "prefixe": "À partir de",
-   "prix": "70 €",
-   "description": "Le survêtement à capuche du club, pour arriver et repartir du dojo en équipe.",
-   "atouts": [
-    "Veste zippée à capuche",
-    "Logo du club brodé côté cœur",
-    "Bandes blanches sur les manches"
-   ],
-   "image": "/boutique-survetement-brode.jpg",
-   "dispo": true,
-   "bouton": "Commander"
-  }
- ]
+  "actif": true,
+  "intro": "Les articles officiels du Judo Club des Minguettes, brodés à nos couleurs. Choisissez votre article et cliquez sur « Commander » : nous revenons vers vous pour les tailles et la suite.",
+  "items": [
+    {
+      "badge": "Compétition",
+      "bouton": "Commander",
+      "nom": "Kimono 750 g",
+      "dispo": true,
+      "prix": "170 €",
+      "prefixe": "À partir de",
+      "atouts": [
+        "Tissage 750 g, résistant et durable",
+        "Logo du club brodé sur la poitrine",
+        "Bandes tricolores aux épaules"
+      ],
+      "image": "/boutique-kimono-750g.jpg",
+      "description": "Le kimono robuste aux couleurs du club, pour s'entraîner et combattre avec fierté."
+    },
+    {
+      "badge": "Brodé",
+      "bouton": "Commander",
+      "nom": "Patchs logo brodés",
+      "dispo": true,
+      "prix": "10 €",
+      "prefixe": "À partir de",
+      "atouts": [
+        "Broderie haute définition",
+        "Fond blanc, contour propre",
+        "Aux couleurs officielles du club"
+      ],
+      "image": "/boutique-patchs-brodes.jpg",
+      "description": "Le logo du club en patch brodé, à coudre sur votre kimono ou votre sac."
+    },
+    {
+      "badge": "Équipe",
+      "bouton": "Commander",
+      "nom": "Survêtement logo brodé",
+      "dispo": true,
+      "prix": "70 €",
+      "prefixe": "À partir de",
+      "atouts": [
+        "Veste zippée à capuche",
+        "Logo du club brodé côté cœur",
+        "Bandes blanches sur les manches"
+      ],
+      "image": "/boutique-survetement-brode.jpg",
+      "description": "Le survêtement pour représenter fièrement le club en compétitions ou sur le trajet du club."
+    }
+  ]
 }
