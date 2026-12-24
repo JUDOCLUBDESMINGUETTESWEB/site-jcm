@@ -129,11 +129,7 @@
   "tarifs_texte": "3 séances d'essai gratuites et sans engagement avant de vous inscrire. \nL'aide Pass'Sport (50 € pour les 6-17 ans) est accepté au club. \nPour une inscription complète : le formulaire de licence FFJDA signé, le dossier d'inscription du club et, pour une première saison, un certificat médical « apte à la compétition ». \nRèglement comptant par chèque, virement ou espèces. \nPour connaître les tarifs, veuillez contacter le club. \n\nATTENTION : Aucun remboursement n'est envisageable une fois le paiement effectué. \nC’est pourquoi le club offre 3 cours d’essai gratuits : testez avant de vous inscrire.",
   "tarifs": [
     {
-      "categorie": "EVEIL JUDO ",
-      "prix": "180€"
-    },
-    {
-      "categorie": "BABY JUDO",
+      "categorie": "EVEIL JUDO | BABY JUO",
       "prix": "180€"
     },
     {
