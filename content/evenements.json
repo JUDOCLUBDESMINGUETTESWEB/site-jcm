@@ -71,6 +71,69 @@
       "titre": "REGION MINIMES",
       "lieu": "VALENCE",
       "date": "2027-02-14"
+    },
+    {
+      "titre": "RHONE BENJAMINS",
+      "lieu": "LYON",
+      "date": "2027-03-06",
+      "categorie": [
+        "Benjamins"
+      ]
+    },
+    {
+      "titre": "RHONE 2e/3e DIV",
+      "lieu": "LYON",
+      "categorie": [
+        "Cadets"
+      ],
+      "date": "2027-03-07"
+    },
+    {
+      "titre": "REGION CADETS ESPOIR",
+      "lieu": "VALLEIRY",
+      "date": "2027-03-13",
+      "categorie": [
+        "Cadets"
+      ]
+    },
+    {
+      "titre": "INTERCLUB ",
+      "lieu": "PIERRE BENITE",
+      "date": "2027-03-14"
+    },
+    {
+      "titre": "CHAMPIONNATS DE FRANCE",
+      "lieu": "PARIS",
+      "categorie": [
+        "Minimes"
+      ],
+      "date": "2027-03-20"
+    },
+    {
+      "titre": "CHAMPIONNATS DE FRANCE",
+      "lieu": "PARIS",
+      "date": "2027-03-21"
+    },
+    {
+      "titre": "INTERCLUB",
+      "lieu": "VAUX EN VELIN",
+      "date": "2027-03-27"
+    },
+    {
+      "titre": "INTERDEPARTEMENTALE EQUIPES",
+      "date": "2027-04-03",
+      "lieu": "SAINT JEAN SUR VEYLE",
+      "categorie": [
+        "Minimes"
+      ]
+    },
+    {
+      "titre": "INTERDEPARTEMNTALE BENJAMINS",
+      "date": "2027-04-03",
+      "lieu": "SAINT JEAN SUR VEYLE",
+      "categorie": [
+        "Benjamins"
+      ]
     }
   ]
 }
