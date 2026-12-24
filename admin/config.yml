@@ -198,7 +198,7 @@ collections:
     label: Boutique
     files:
       - name: boutique
-        label: Boutique (afficher ou masquer, articles)
+        label: Boutique (afficher ou masquer, articles, prix)
         file: content/boutique.json
         fields:
           - {label: Afficher la boutique au public, name: actif, widget: boolean, default: true, hint: "Désactivé : le lien Boutique disparaît du menu et la page indique que la boutique est fermée."}
@@ -206,13 +206,24 @@ collections:
           - label: Articles
             name: items
             widget: list
-            summary: "{{fields.nom}} – {{fields.prix}}"
+            label_singular: article
+            summary: "{{fields.nom}} – {{fields.prefixe}} {{fields.prix}}"
+            hint: "Ajoutez, supprimez ou déplacez les articles. L'ordre de la liste est l'ordre affiché sur le site."
             fields:
               - {label: Nom de l'article, name: nom, widget: string}
-              - {label: Prix (ex. 10 €), name: prix, widget: string}
-              - {label: Description, name: description, widget: text, required: false}
+              - {label: Étiquette sur la photo (ex. Compétition, Nouveau), name: badge, widget: string, required: false}
+              - {label: Mot avant le prix (ex. À partir de), name: prefixe, widget: string, required: false, default: "À partir de"}
+              - {label: Prix (ex. 170 €), name: prix, widget: string}
+              - {label: Description courte, name: description, widget: text, required: false}
+              - label: Points forts (une ligne par point)
+                name: atouts
+                widget: list
+                required: false
+                field: {label: Point fort, name: atout, widget: string}
               - {label: Photo, name: image, widget: image, required: false}
-              - {label: Disponible, name: dispo, widget: boolean, default: true}
+              - {label: Texte du bouton, name: bouton, widget: string, required: false, default: "Commander"}
+              - {label: Lien du bouton (laisser vide = commande par e-mail), name: lien, widget: string, required: false}
+              - {label: Disponible, name: dispo, widget: boolean, default: true, hint: "Désactivé : l'article reste affiché avec la mention Épuisé."}
   - name: inscription
     label: Page Inscription
     files:
