@@ -1,82 +1,82 @@
 {
- "actif": true,
- "intro": "Les articles officiels du Judo Club des Minguettes, brodés à nos couleurs. Choisissez votre article et cliquez sur « Commander » : nous revenons vers vous pour les tailles et la suite.",
- "items": [
-  {
-   "nom": "Kimono 750 g",
-   "badge": "Compétition",
-   "prefixe": "À partir de",
-   "prix": "170 €",
-   "description": "Le kimono robuste aux couleurs du club, pour s'entraîner et combattre avec fierté.",
-   "atouts": [
-    "Tissage 750 g, résistant et durable",
-    "Logo du club brodé sur la poitrine",
-    "Bandes tricolores aux épaules"
-   ],
-   "image": "/boutique-kimono-750g.jpg",
-   "dispo": true,
-   "bouton": "Commander"
-  },
-  {
-   "nom": "Patchs logo brodés",
-   "badge": "Brodé",
-   "prefixe": "À partir de",
-   "prix": "10 €",
-   "description": "Le logo du club en patch brodé, à coudre sur votre kimono ou votre sac.",
-   "atouts": [
-    "Broderie haute définition",
-    "Fond blanc, contour propre",
-    "Aux couleurs officielles du club"
-   ],
-   "image": "/boutique-patchs-brodes.jpg",
-   "dispo": true,
-   "bouton": "Commander"
-  },
-  {
-   "nom": "Survêtement logo brodé",
-   "badge": "Équipe",
-   "prefixe": "À partir de",
-   "prix": "70 €",
-   "description": "Le survêtement à capuche du club, pour arriver et repartir du dojo en équipe.",
-   "atouts": [
-    "Veste zippée à capuche",
-    "Logo du club brodé côté cœur",
-    "Bandes blanches sur les manches"
-   ],
-   "image": "/boutique-survetement-brode.jpg",
-   "dispo": true,
-   "bouton": "Commander"
-  },
-  {
-   "nom": "Renouvellement de ceinture",
-   "badge": "Passage de grade",
-   "prefixe": "À partir de",
-   "prix": "5 €",
-   "description": "Une ceinture neuve pour fêter votre nouveau grade, à la couleur qu'il vous faut.",
-   "atouts": [
-    "Toutes les couleurs, de la blanche à la noire",
-    "Ceintures unies, rayées ou bicolores",
-    "Pour remplacer ou changer de grade"
-   ],
-   "image": "/boutique-ceintures.jpg",
-   "dispo": true,
-   "bouton": "Commander"
-  },
-  {
-   "nom": "Livret Pass'Sport Judo",
-   "badge": "Officiel",
-   "prefixe": "",
-   "prix": "8 €",
-   "description": "Le passeport sportif de judo de la fédération, pour suivre votre parcours et vos grades.",
-   "atouts": [
-    "Passeport sportif officiel du judo",
-    "Pour noter grades et passages de ceinture",
-    "Un souvenir de tout votre parcours"
-   ],
-   "image": "/boutique-livret-passsport.jpg",
-   "photo_pleine": true,
-   "dispo": true,
-   "bouton": "Commander"
-  }
- ]
+  "actif": true,
+  "intro": "Les articles officiels du Judo Club des Minguettes, brodés à nos couleurs. Choisissez votre article et cliquez sur « Commander » : nous revenons vers vous pour les tailles et la suite.\nDans une démarche écoresponsable, nous privilégions les commandes en flux tendu pour éviter le surstockage. Nous encourageons l'entretien des équipements pour prolonger leur durée de vie et récupérons vos anciens kimonos en bon état pour leur offrir une seconde vie, en échange d'un bon de réduction.",
+  "items": [
+    {
+      "badge": "Compétition",
+      "bouton": "Commander",
+      "nom": "Kimono 750 g",
+      "dispo": true,
+      "prix": "170 €",
+      "prefixe": "À partir de",
+      "atouts": [
+        "Tissage 750 g, résistant et durable",
+        "Logo du club brodé sur la poitrine",
+        "Bandes tricolores aux épaules"
+      ],
+      "image": "/boutique-kimono-750g.jpg",
+      "description": "Le kimono robuste aux couleurs du club, pour s'entraîner et combattre avec fierté.\nNB: Uniquement pour les adhérents du club."
+    },
+    {
+      "badge": "Brodé",
+      "bouton": "Commander",
+      "nom": "Patchs logo brodés",
+      "dispo": true,
+      "prix": "10 €",
+      "prefixe": "À partir de",
+      "atouts": [
+        "Broderie haute définition",
+        "Fond blanc, contour propre",
+        "Aux couleurs officielles du club"
+      ],
+      "image": "/boutique-patchs-brodes.jpg",
+      "description": "Le logo du club en patch brodé, à coudre sur votre kimono ou votre sac.\nNB: Uniquement pour les adhérents du club."
+    },
+    {
+      "badge": "Équipe",
+      "bouton": "Commander",
+      "nom": "Survêtement logo brodé",
+      "dispo": true,
+      "prix": "70 €",
+      "prefixe": "À partir de",
+      "atouts": [
+        "Veste zippée à capuche",
+        "Logo du club brodé côté cœur",
+        "Bandes blanches sur les manches"
+      ],
+      "image": "/boutique-survetement-brode.jpg",
+      "description": "Le survêtement à capuche du club et à ZIP, pour marquer l'identité d'appartenance au club.\nNB: Uniquement pour les adhérents du club."
+    },
+    {
+      "badge": "Passage de grade",
+      "bouton": "Commander",
+      "nom": "Renouvellement de ceinture",
+      "dispo": true,
+      "prix": "5 €",
+      "prefixe": "À partir de",
+      "atouts": [
+        "Toutes les couleurs, de la blanche à la marron",
+        "Ceintures unies, rayées ou bicolores",
+        "Pour remplacer ou changer votre ceinture actuelle"
+      ],
+      "image": "/boutique-ceintures.jpg",
+      "description": "Une ceinture neuve en cas de perte ou dégradation de votre ceinture actuelle.\nNB: Uniquement pour les adhérents du club."
+    },
+    {
+      "badge": "Officiel",
+      "photo_pleine": true,
+      "bouton": "Commander",
+      "nom": "Livret Pass'Sport Judo",
+      "dispo": true,
+      "prix": "8 €",
+      "prefixe": "",
+      "atouts": [
+        "Passeport sportif officiel du judo",
+        "Pour noter grades et passages de ceinture",
+        "Un souvenir de tout votre parcours"
+      ],
+      "image": "/boutique-livret-passsport.jpg",
+      "description": "Le passeport sportif de judo de la fédération, pour suivre votre parcours et vos grades.\nNB: Uniquement pour les adhérents du club."
+    }
+  ]
 }
