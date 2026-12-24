@@ -5,7 +5,7 @@ Promise.all([fetch('/content/boutique.json').then(r=>r.json()),fetch('/content/s
  if(b.actif===false){L.hidden=true;document.getElementById('boutique-ferme').hidden=false;return}
  if(b.intro)document.getElementById('boutique-intro').textContent=b.intro;
  (b.items||[]).forEach(i=>{
-  const a=el('article','prod'),im=el('div','prod-img');
+  const a=el('article','prod'),im=el('div','prod-img'+(i.photo_pleine?' plein':''));
   if(i.badge)im.append(el('span','prod-badge',i.badge));
   if(i.dispo===false)im.append(el('span','prod-epuise','Épuisé'));
   if(i.image){const g=new Image();g.src=i.image;g.alt=i.nom||'';g.loading='lazy';im.append(g)}else im.append(el('span','',''),Object.assign(el('div','',''),{textContent:'🥋',style:'font-size:4rem;position:relative;z-index:1'}));
