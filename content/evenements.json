@@ -6,6 +6,71 @@
       "lieu": "2 rue colette, 69200 VENISSIEUX",
       "type": "Autre",
       "verif": "Publication officielle"
+    },
+    {
+      "titre": "CIRCUIT MINIMES ",
+      "date": "2027-01-09",
+      "categorie": [
+        "Minimes"
+      ],
+      "lieu": "ROMANS"
+    },
+    {
+      "titre": "TOURNOI CADETS",
+      "date": "2027-01-10",
+      "categorie": [
+        "Cadets"
+      ],
+      "lieu": " ROMANS"
+    },
+    {
+      "titre": "CIRCUIT MINIMES ",
+      "date": "2027-01-17",
+      "categorie": [
+        "Minimes"
+      ],
+      "lieu": "SAINT POURCAINS"
+    },
+    {
+      "titre": "DISTRICT BENJAMINS",
+      "date": "2027-01-23",
+      "lieu": "LYON"
+    },
+    {
+      "titre": "INTERDEPARTEMENTALE CADETS",
+      "date": "2027-01-30",
+      "lieu": "LYON",
+      "categorie": [
+        "Cadets"
+      ]
+    },
+    {
+      "titre": "INTERCLUB ",
+      "date": "2027-01-30",
+      "lieu": "BRIGNAIS"
+    },
+    {
+      "titre": "CIRCUIT MINIMES",
+      "lieu": "BRIGNAIS",
+      "date": "2027-01-31"
+    },
+    {
+      "titre": "INTERCLUB",
+      "lieu": "FEYZIN",
+      "date": "2027-02-06"
+    },
+    {
+      "titre": "REGION 1ER DIV",
+      "lieu": "VALENCE",
+      "categorie": [
+        "Cadets"
+      ],
+      "date": "2027-02-13"
+    },
+    {
+      "titre": "REGION MINIMES",
+      "lieu": "VALENCE",
+      "date": "2027-02-14"
     }
   ]
 }
