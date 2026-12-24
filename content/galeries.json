@@ -1,7 +1,22 @@
 {
   "saisons": [
     {
-      "nom": "2025-2026"
+      "nom": "2025-2026",
+      "photos": [
+        {
+          "image": "/images/uploads/_dsc9291.jpg",
+          "legende": "TOURNOI DES 5 CONTINENTS"
+        },
+        {
+          "image": "/images/uploads/_dsc9246.jpg"
+        },
+        {
+          "image": "/images/uploads/_dsc8433.jpg"
+        },
+        {
+          "image": "/images/uploads/_dsc9293.jpg"
+        }
+      ]
     },
     {
       "nom": "2026-2027"
