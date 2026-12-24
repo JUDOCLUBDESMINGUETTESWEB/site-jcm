@@ -64,7 +64,18 @@
       ]
     },
     {
-      "nom": "2026-2027"
+      "nom": "2026-2027",
+      "photos": [
+        {
+          "image": "/images/uploads/img_0366.jpeg"
+        },
+        {
+          "image": "/images/uploads/img_0304.jpeg"
+        },
+        {
+          "image": "/images/uploads/img_0306.jpeg"
+        }
+      ]
     }
   ]
 }
