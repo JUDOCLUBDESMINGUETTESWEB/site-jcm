@@ -4,6 +4,15 @@
       "nom": "2025-2026",
       "photos": [
         {
+          "image": "/images/uploads/img_1530.jpeg"
+        },
+        {
+          "image": "/images/uploads/_dsc9293.jpg"
+        },
+        {
+          "image": "/images/uploads/_dsc9248.jpg"
+        },
+        {
           "image": "/images/uploads/_dsc9291.jpg",
           "legende": "TOURNOI DES 5 CONTINENTS"
         },
@@ -14,13 +23,10 @@
           "image": "/images/uploads/_dsc8433.jpg"
         },
         {
-          "image": "/images/uploads/_dsc9293.jpg"
-        },
-        {
-          "image": "/images/uploads/_dsc9248.jpg"
-        },
-        {
           "image": "/images/uploads/img_1527.jpeg"
+        },
+        {
+          "image": "/images/uploads/aliyah.jpg"
         }
       ]
     },
