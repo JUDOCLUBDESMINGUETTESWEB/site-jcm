@@ -18,6 +18,17 @@
       "texte": "Un honneur pour le club d’avoir accueilli le combattant UFC : Mohamed Soumah, qui a partagé son expertise et son expérience avec nos jeunes à travers un témoignage inspirant, suivi d’une séance de questions-réponses. Une belle occasion pour nos judokas d’échanger, d’apprendre et de s’inspirer de son parcours ! 🥋💪"
     },
     {
+      "titre": "La Préparation physique au JC MINGUETTES",
+      "image": "/images/uploads/img_0601.jpeg",
+      "texte": "Le Club grandit et ouvre des séances de préparations physique pour la section Elite."
+    },
+    {
+      "titre": "Tournoi des 5 continents",
+      "texte": "Plus de 2 000 athlètes de 40 pays. Bilan du JCM : 2 podiums sur 5 athlètes présentés, dont 1 argent et 1 bronze (saison 2024-2025).",
+      "image": "/images/uploads/img_4942.jpeg",
+      "lien": "https://lespritdujudo.com/cap-sur-le-tournoi-des-5-continents/"
+    },
+    {
       "titre": "Une force tranquille",
       "texte": "Expressions Vénissieux met à l'honneur l'un de nos athlètes, qualifié aux championnats régionaux et de France.",
       "lien": "https://www.expressions-venissieux.fr/expressions-n781/",
@@ -35,15 +46,6 @@
       "texte": "Le Progrès revient sur la renaissance du club depuis l'arrivée de son nouveau bureau en 2022.",
       "lien": "https://www.leprogres.fr/sport/2025/09/13/le-judo-club-des-minguettes-renait-et-vise-la-centaine-d-adherents",
       "image": "/images/uploads/jcm-rennait.jpeg"
-    },
-    {
-      "titre": "Tournoi des 5 continents",
-      "texte": "Plus de 2 000 athlètes de 40 pays. Bilan du JCM : 2 podiums sur 5 athlètes présentés, dont 1 argent et 1 bronze (saison 2024-2025)."
-    },
-    {
-      "titre": "La Préparation physique au JC MINGUETTES",
-      "image": "/images/uploads/img_0601.jpeg",
-      "texte": "Le Club grandit et ouvre des séances de préparations physique pour la section Elite."
     }
   ]
 }
