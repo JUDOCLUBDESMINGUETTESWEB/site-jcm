@@ -1,24 +1,51 @@
 {
  "actif": true,
- "intro": "Les articles officiels du club. Pour commander, cliquez sur « Commander » : un e-mail s'ouvre vers le club.",
+ "intro": "Les articles officiels du Judo Club des Minguettes, brodés à nos couleurs. Choisissez votre article et cliquez sur « Commander » : nous revenons vers vous pour les tailles et la suite.",
  "items": [
   {
-   "nom": "PATCH LOGO JCM",
+   "nom": "Kimono 750 g",
+   "badge": "Compétition",
+   "prefixe": "À partir de",
+   "prix": "170 €",
+   "description": "Le kimono robuste aux couleurs du club, pour s'entraîner et combattre avec fierté.",
+   "atouts": [
+    "Tissage 750 g, résistant et durable",
+    "Logo du club brodé sur la poitrine",
+    "Bandes tricolores aux épaules"
+   ],
+   "image": "/boutique-kimono-750g.jpg",
+   "dispo": true,
+   "bouton": "Commander"
+  },
+  {
+   "nom": "Patchs logo brodés",
+   "badge": "Brodé",
+   "prefixe": "À partir de",
    "prix": "10 €",
-   "description": "Patch brodé du logo du Judo Club des Minguettes.",
-   "dispo": true
+   "description": "Le logo du club en patch brodé, à coudre sur votre kimono ou votre sac.",
+   "atouts": [
+    "Broderie haute définition",
+    "Fond blanc, contour propre",
+    "Aux couleurs officielles du club"
+   ],
+   "image": "/boutique-patchs-brodes.jpg",
+   "dispo": true,
+   "bouton": "Commander"
   },
   {
-   "nom": "KIMONO 750G ADIDAS BRODÉ",
-   "prix": "180 €",
-   "description": "Kimono Adidas 750 g, brodé.",
-   "dispo": true
-  },
-  {
-   "nom": "ENSEMBLE SURVÊTEMENT ADIDAS BRODÉ",
-   "prix": "100 €",
-   "description": "Ensemble de survêtement Adidas, brodé.",
-   "dispo": true
+   "nom": "Survêtement logo brodé",
+   "badge": "Équipe",
+   "prefixe": "À partir de",
+   "prix": "70 €",
+   "description": "Le survêtement à capuche du club, pour arriver et repartir du dojo en équipe.",
+   "atouts": [
+    "Veste zippée à capuche",
+    "Logo du club brodé côté cœur",
+    "Bandes blanches sur les manches"
+   ],
+   "image": "/boutique-survetement-brode.jpg",
+   "dispo": true,
+   "bouton": "Commander"
   }
  ]
 }
