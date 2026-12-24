@@ -7,11 +7,15 @@
       "lien": "https://jcminguettes.com/boutique.html"
     },
     {
-      "titre": "Le Judo Club des Minguettes renaît et vise la centaine d'adhérents",
-      "date": "",
-      "texte": "Le Progrès revient sur la renaissance du club depuis l'arrivée de son nouveau bureau en 2022.",
-      "lien": "https://www.leprogres.fr/sport/2025/09/13/le-judo-club-des-minguettes-renait-et-vise-la-centaine-d-adherents",
-      "image": "/images/uploads/jcm-rennait.jpeg"
+      "titre": "BNP PARIBAS x JC MINGUETTES",
+      "texte": "La BNP PARIBAS, à travers sa Fondation BNPP , accompagne le développement du JUDO CLUB DES MINGUETTES en lui accordant un soutien financier de 3 000 €, destiné à contribuer à la réalisation de plusieurs projets du club.\n\nC’est avec une immense fierté et une profonde reconnaissance que nous accueillons ce don. \nNous remercions chaleureusement le Groupe BNP PARIBAS et sa Fondation pour leur confiance, leur engagement en faveur du monde associatif et leur soutien à nos initiatives.\n\nGrâce à cet engagement, nous poursuivons notre ambition : construire, développer et faire grandir le Judo Club des Minguettes.",
+      "image": "/images/uploads/bnp.jpg"
+    },
+    {
+      "titre": "Une force tranquille",
+      "texte": "Expressions Vénissieux met à l'honneur l'un de nos athlètes, qualifié aux championnats régionaux et de France.",
+      "lien": "https://www.expressions-venissieux.fr/expressions-n781/",
+      "image": "/images/uploads/force-tranquille.jpeg"
     },
     {
       "titre": "JC Minguettes vise haut",
@@ -20,10 +24,11 @@
       "image": "/images/uploads/jcm-vise-haut.jpeg"
     },
     {
-      "titre": "Une force tranquille",
-      "texte": "Expressions Vénissieux met à l'honneur l'un de nos athlètes, qualifié aux championnats régionaux et de France.",
-      "lien": "https://www.expressions-venissieux.fr/expressions-n781/",
-      "image": "/images/uploads/force-tranquille.jpeg"
+      "titre": "Le Judo Club des Minguettes renaît et vise la centaine d'adhérents",
+      "date": "",
+      "texte": "Le Progrès revient sur la renaissance du club depuis l'arrivée de son nouveau bureau en 2022.",
+      "lien": "https://www.leprogres.fr/sport/2025/09/13/le-judo-club-des-minguettes-renait-et-vise-la-centaine-d-adherents",
+      "image": "/images/uploads/jcm-rennait.jpeg"
     },
     {
       "titre": "Tournoi des 5 continents",
