@@ -1,10 +1,9 @@
 {
   "items": [
     {
-      "titre": "Les Equipements du Club Disponibles",
-      "texte": "Depuis Décembre 2026, vous pouvez vous équiper au couleur du club !\nFaites vos commandes dès maintenant!",
-      "image": "/images/uploads/img_0692.png",
-      "lien": "https://jcminguettes.com/boutique.html"
+      "titre": "Joshiro Maruyama x Jc Minguettes",
+      "texte": "Une expérience exceptionnelle pour nos judokas : une rencontre privilégiée avec Maruyama Joshiro, double champion du monde de judo et l’un des plus grands techniciens de sa génération.🥋",
+      "image": "/images/uploads/img_2769.jpeg"
     },
     {
       "titre": "BNP PARIBAS x JC MINGUETTES",
@@ -16,6 +15,12 @@
       "titre": "UFC - Mohamed Soumah x Jc Minguettes",
       "image": "/images/uploads/mohamed-soumah-x-jcminguettes.jpg",
       "texte": "Un honneur pour le club d’avoir accueilli le combattant UFC : Mohamed Soumah, qui a partagé son expertise et son expérience avec nos jeunes à travers un témoignage inspirant, suivi d’une séance de questions-réponses. Une belle occasion pour nos judokas d’échanger, d’apprendre et de s’inspirer de son parcours ! 🥋💪"
+    },
+    {
+      "titre": "Les Equipements du Club Disponibles",
+      "texte": "Depuis Décembre 2026, vous pouvez vous équiper au couleur du club !\nFaites vos commandes dès maintenant!",
+      "image": "/images/uploads/img_0692.png",
+      "lien": "https://jcminguettes.com/boutique.html"
     },
     {
       "titre": "La Préparation physique au JC MINGUETTES",
