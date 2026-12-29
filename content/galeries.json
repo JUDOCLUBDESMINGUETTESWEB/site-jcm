@@ -49,47 +49,60 @@
       "nom": "2025-2026",
       "photos": [
         {
-          "image": "/images/uploads/img_1530.jpeg"
+          "image": "/images/uploads/img_1530.jpeg",
+          "legende": "Team JC MINGUETTES 2025-26"
         },
         {
-          "image": "/images/uploads/_dsc9293.jpg"
+          "image": "/images/uploads/_dsc9293.jpg",
+          "legende": "Tournoi des 5 Continents"
         },
         {
-          "image": "/images/uploads/_dsc9248.jpg"
+          "image": "/images/uploads/_dsc9248.jpg",
+          "legende": "Tournoi des 5 Continents"
         },
         {
           "image": "/images/uploads/_dsc9291.jpg",
-          "legende": "TOURNOI DES 5 CONTINENTS"
+          "legende": "Tournoi des 5 Continents"
         },
         {
-          "image": "/images/uploads/_dsc9246.jpg"
+          "image": "/images/uploads/_dsc9246.jpg",
+          "legende": "Tournoi des 5 Continents"
         },
         {
-          "image": "/images/uploads/_dsc8433.jpg"
+          "image": "/images/uploads/_dsc8433.jpg",
+          "legende": "Sabri Berriche - Tournoi des 5 Continents"
         },
         {
-          "image": "/images/uploads/img_1527.jpeg"
+          "image": "/images/uploads/img_1527.jpeg",
+          "legende": "Team JC MINGUETTES"
         },
         {
-          "image": "/images/uploads/aliyah.jpg"
+          "image": "/images/uploads/aliyah.jpg",
+          "legende": "ALIYAH MEZNAD - Interclub Feyzin"
         },
         {
-          "image": "/images/uploads/ayoub-et-mohamed.jpg"
+          "image": "/images/uploads/ayoub-et-mohamed.jpg",
+          "legende": "Ayoub Chouiti x Mohamed Hassani"
         },
         {
-          "image": "/images/uploads/noe.jpg"
+          "image": "/images/uploads/noe.jpg",
+          "legende": "Noe Errami"
         },
         {
-          "image": "/images/uploads/maxime.jpg"
+          "image": "/images/uploads/maxime.jpg",
+          "legende": "Maxime "
         },
         {
-          "image": "/images/uploads/moncef.jpg"
+          "image": "/images/uploads/moncef.jpg",
+          "legende": "Moncef El Bagazahoui"
         },
         {
-          "image": "/images/uploads/younes.jpg"
+          "image": "/images/uploads/younes.jpg",
+          "legende": "Younes Chouiti"
         },
         {
-          "image": "/images/uploads/gloria.jpg"
+          "image": "/images/uploads/gloria.jpg",
+          "legende": "Gloria Wa Diomona"
         },
         {
           "image": "/images/uploads/unnamed.jpg"
